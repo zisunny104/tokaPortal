@@ -1,0 +1,453 @@
+# tokaPortal English language file (en-US). Keys, arguments and colours match zh-TW.yml.
+cmd:
+  back:
+    desc: "Return to the previous teleport position"
+    usage: "/back"
+  home:
+    desc: "Home commands"
+    usage: "/home [list|edit|set [name]|del [name]|help]"
+  next:
+    desc: "Go to the next teleport position"
+    usage: "/next"
+  portal:
+    desc: "Teleport commands"
+    usage: "/portal [point [add|set|del <name> [type]]|legacy <list [page]|claim <name> <player>>|plan <status|mode|fields>|server|reload|help [page]]"
+  spawn:
+    desc: "Return to spawn"
+    usage: "/spawn"
+  tpa:
+    desc: "Ask to teleport"
+    usage: "/tpa <player>"
+  tpahere:
+    desc: "Ask a player to teleport to you"
+    usage: "/tpahere <player>"
+  tpaccept:
+    desc: "Accept a teleport request"
+    usage: "/tpaccept"
+  tpdeny:
+    desc: "Deny a teleport request"
+    usage: "/tpdeny"
+  tpcancel:
+    desc: "Cancel your teleport request"
+    usage: "/tpcancel"
+  dnd:
+    desc: "Do not disturb: receive no teleport requests"
+    usage: "/dnd [on|off]"
+  tph:
+    desc: "Teleport to a home"
+    usage: "/tph [home name]"
+  tpl:
+    desc: "Teleport to a claim"
+    usage: "/tpl <claim name or UUID>"
+  tpp:
+    desc: "Show the warp list"
+    usage: "/tpp [warp name]"
+  tpw:
+    desc: "Teleport to a world"
+    usage: "/tpw <world name>"
+  tpr:
+    desc: "Teleport to a region"
+    usage: "/tpr <region name or code>"
+  tpauto:
+    desc: "Accept teleport requests automatically"
+    usage: "/tpauto [on|off|default]"
+  wild:
+    desc: "Random teleport inside a set world"
+    usage: "/wild"
+param:
+  action: "action"
+  newHomeName: "new home name"
+  homeName: "home name"
+  playerName: "player name"
+  worldName: "world name"
+  regionName: "region name or code"
+  landName: "claim name"
+  landNameOrId: "claim name or UUID"
+  page: "page"
+  manage: "manage"
+  pointName: "warp name"
+  pointType: "type"
+  legacyName: "old name"
+  mode: "mode"
+  field: "field"
+help:
+  back:
+    - "§6=== §f§l/back help§r §6==="
+    - "§e/back §7- §bReturn to the previous teleport position"
+    - "§e/back help §7- §bShow this help"
+  home:
+    - "§6=== §f§l/home help (admins only)§r §6==="
+    - "§e/home §7- §bOpen the home list and teleport"
+    - "§e/home list §7- §bOpen the home list and teleport"
+    - "§e/home edit §7- §bOpen the home edit list"
+    - "§e/home set [name] §7- §bSet a home here; without a name a form opens"
+    - "§e/home del [name] §7- §bDelete a home; without a name the edit list opens"
+    - "§e/home help §7- §bShow this help"
+  next:
+    - "§6=== §f§l/next help§r §6==="
+    - "§e/next §7- §bGo to the next teleport position"
+    - "§e/next help §7- §bShow this help"
+  overview:
+    title: "§6=== §f§lTeleport command overview§r §6==="
+    needs: "§e[Not enabled: ${0}]"
+    other:
+      worlds: "§e/world help §7- §bWorld management (mount, unmount, rename; OP)"
+      sign: "§e/sign help §7- §bCreating and maintaining signs (teleport, status and more)"
+  portal:
+    - "§6=== §f§l/portal help§r §6==="
+    - "§e/portal §7- §bOpen the teleport menu"
+    - "§e/portal point §7[add|set|del <name> [type]] §7- §bPublic warps: no argument opens management; del is for the creator or OP (tokaPortal.points.manage); /tpp can replace point"
+    - "§e/portal legacy list [page] | claim <name> <player> §7- §bOld name homes and warps: list them, or give all to a player (OP)"
+    - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|field> §7- §bPlan display settings (tokaPortal.admin)"
+    - "§e/portal server §7- §bCross-server destinations (not available yet)"
+    - "§e/portal reload §7- §bRead settings, language and data again (tokaPortal.admin)"
+    - "§e/portal help [page] §7- §bCommand overview in pages"
+  spawn:
+    - "§6=== §f§l/spawn help§r §6==="
+    - "§e/spawn §7- §bReturn to spawn"
+    - "§e/spawn help §7- §bShow this help"
+  tpa:
+    - "§6=== §f§l/tpa help§r §6==="
+    - "§e/tpa <player> §7- §bTeleport to a player (they accept with /tpaccept; some permissions skip it)"
+    - "§e/tpa §7- §bOpen the online player picker"
+    - "§e/tpa help §7- §bShow this help"
+  tpahere:
+    - "§6=== §f§l/tpahere help§r §6==="
+    - "§e/tpahere <player> §7- §bAsk a player to teleport to you (they accept with /tpaccept)"
+    - "§e/tpahere <player> force §7- §b(admins) Bring the player to you after a countdown; they can stop it with /tpdeny; ignores do not disturb"
+    - "§e/tpahere help §7- §bShow this help"
+  tpaccept:
+    - "§6=== §f§l/tpaccept help§r §6==="
+    - "§e/tpaccept §7- §bAccept a teleport request"
+  tpdeny:
+    - "§6=== §f§l/tpdeny help§r §6==="
+    - "§e/tpdeny §7- §bDeny a request; also stops a forced teleport about to happen"
+  tpcancel:
+    - "§6=== §f§l/tpcancel help§r §6==="
+    - "§e/tpcancel §7- §bCancel your teleport request"
+  dnd:
+    - "§6=== §f§l/dnd help§r §6==="
+    - "§e/dnd [on|off] §7- §bDo not disturb: while on, nobody can send you requests; no argument toggles it"
+    - "§e/dnd help §7- §bShow this help"
+  tph:
+    - "§6=== §f§l/tph help (admins only)§r §6==="
+    - "§e/tph <home name> §7- §bTeleport to a home"
+    - "§e/tph §7- §bOpen the home list"
+    - "§e/tph help §7- §bShow this help"
+  tpl:
+    - "§6=== §f§l/tpl help§r §6==="
+    - "§e/tpl <claim name or UUID> §7- §bTeleport to a claim you may use; find UUIDs with /land list"
+    - "§e/tpl §7- §bOpen the claim list"
+    - "§e/tpl help §7- §bShow this help"
+  tpp:
+    - "§6=== §f§l/tpp help§r §6==="
+    - "§e/tpp <warp name> §7- §bTeleport to a warp"
+    - "§e/tpp §7- §bOpen the teleport menu; manage warps with /portal point"
+    - "§e/tpp help §7- §bShow this help"
+  tpw:
+    - "§6=== §f§l/tpw help (OP only)§r §6==="
+    - "§e/tpw <world name> §7- §bTeleport to a world; it is loaded first if needed"
+    - "§e/tpw help §7- §bShow this help"
+  tpr:
+    - "§6=== §f§l/tpr help§r §6==="
+    - "§e/tpr <region name or code> §7- §bTeleport to the region's teleport point, like a tpr sign; the region needs one set"
+    - "§e/tpr help §7- §bShow this help"
+  tpauto:
+    - "§6=== §f§l/tpauto help§r §6==="
+    - "§e/tpauto §7- §bShow whether others teleporting to you (or bringing you) is accepted automatically"
+    - "§e/tpauto on §7- §bAccept automatically"
+    - "§e/tpauto off §7- §bAsk you every time"
+    - "§e/tpauto default §7- §bFollow the server default"
+    - "§e/tpauto help §7- §bShow this help"
+  wild:
+    - "§6=== §f§l/wild help§r §6==="
+    - "§e/wild §7- §bRandom teleport in §a${0}§b, cooldown §a${1}§b seconds"
+    - "§e/wild help §7- §bShow this help"
+err:
+  player:
+    notFound: "§7[Teleport]§r§cPlayer §a${0}§c not found"
+  legacy:
+    notFound: "§7[Teleport]§r§cNo old name home or warp called §a${0}"
+  playerOnly: "§7[Teleport]§r§cUse this command in game"
+  noPermission: "§7[Teleport]§r§cNot enough permission"
+  homeAdminOnly: "§7[Teleport]§r§cHomes are for admins only."
+  featureOff: "§7[Teleport]§r§cThis is not available: §a${0}§c is missing."
+  worldNotLoaded: "§7[Teleport]§r§cThe destination world is not loaded."
+  regionUnknown: "§7[Teleport]§r§cRegion §a${0}§c not found; regions you can go to: §a${1}"
+  regionNoTeleport: "§7[Teleport]§r§cRegion §a${0} §chas no teleport point yet; an admin stands at the spot and runs §a/region settp§c."
+  portalCooldown: "§7[Teleport]§r§cTeleport on cooldown"
+  history:
+    none: "§7[Teleport]§r§cNo teleport history."
+    noTarget: "§7[Teleport]§r§cThere is no record to go to."
+    worldNotLoaded: "§7[Teleport]§r§cThe recorded world is not loaded."
+  tpa:
+    pending: "§7[Teleport]§r§cThat player still has a request waiting."
+    self: "§7[Teleport]§r§cYou cannot teleport to yourself."
+    dnd: "§7[Teleport]§r§cThat player does not want to be disturbed"
+    senderBusy: "§7[Teleport]§r§cYou have an open request; cancel it with /tpcancel."
+    noRequest: "§7[Teleport]§r§cThere is no teleport request."
+    pullDenied: "§7[Teleport]§r§eYou may not force players over."
+    forcedNoAccept: "§7[Teleport]§r§eThis is a forced teleport and needs no consent; stop it with /tpdeny."
+    noSent: "§7[Teleport]§r§cYou have not sent a request."
+    gone: "§7[Teleport]§r§cThat player has gone offline."
+  home:
+    nameEmpty: "§7[Teleport]§r§cA home name cannot be empty!"
+    nameInvalid: "§7[Teleport]§r§cA home name is 1 to 32 characters, without control characters or §."
+    reservedName: "§7[Teleport]§r§c'§a${0}§c' is reserved and cannot be a home name."
+    exists: "§7[Teleport]§r§cA home with that name already exists."
+    regionDenied: "§7[Teleport]§r§cHomes cannot be set in this region."
+    saveFailed: "§7[Teleport]§r§cSaving failed; the home was not created."
+    deleteFailed: "§7[Teleport]§r§cSaving failed; the home was not deleted."
+    delNotFound: "§7[Teleport]§r§cThe home to delete was not found!"
+    unknown: "§7[Teleport]§r§cAn unknown error occurred; nothing was changed."
+    notFound: "§7[Teleport]§r§cCannot go to home §a${0} §c(it does not exist)"
+  land:
+    notFound: "§7[Teleport]§r§cCannot go to claim §a${0} §c(it does not exist)"
+    ambiguous: "§7[Teleport]§r§cSeveral claims share that name; choose from the /tpl list."
+    unavailable: "§7[Teleport]§r§cClaim teleport is not available; check that tokaLand is enabled and ready."
+  point:
+    createDisabled: "§7[Teleport]§r§cWarp not created; the integration is off."
+    duplicate: "§7[Teleport]§r§cWarp not created (name taken)"
+    reservedName: "§7[Teleport]§r§c'§a${0}§c' is reserved and cannot be a warp name."
+    nameInvalid: "§7[Teleport]§r§cWarp not created: the name is 1 to 32 characters, without control characters or §"
+    deleteDisabled: "§7[Teleport]§r§cWarp not deleted; the integration is off."
+    deleteDenied: "§7[Teleport]§r§cWarp not deleted: not enough permission"
+    deleteNotFound: "§7[Teleport]§r§cWarp not deleted: it does not exist"
+    deleteNameInvalid: "§7[Teleport]§r§cWarp not deleted: invalid name"
+    cannotTeleport: "§7[Teleport]§r§cCannot go to warp §a${0}"
+  world:
+    cannotTeleport: "§7[Teleport]§r§cCannot go to world §a${0} §c(wrong name or not loaded)"
+  wild:
+    worldOnly: "§7[Teleport]§r§c/wild cannot be used in this world; usable worlds: §a${0}"
+    cooldown: "§7[Teleport]§r§cOn cooldown, §a${0} §cseconds left"
+    cancelled: "§7[Teleport]§r§cTeleport cancelled; no cooldown applied"
+    noSafeSpot: "§7[Teleport]§r§eNo safe spot found; no cooldown applied"
+  portal:
+    reloadFailed: "§7[Teleport]§r§cReload failed; see the console."
+  storageOpen: "Home data cannot be opened; check the settings and data files."
+msg:
+  legacy:
+    usage: "§7[Teleport]§r§7/portal legacy <list [page]|claim <name> <player>>"
+    empty: "§7[Teleport]§r§bNo unclaimed old name homes or warps"
+    header: "§7[Teleport]§r§b§a${0} §bunclaimed old names; players with the same name get them when they join"
+    typeHome: "homes"
+    typePoint: "warps"
+    line: "§a${0} §7- §b${1} ${2}"
+    lineDisputed: "§a${0} §7- §b${1} ${2} §e(disputed: another player already uses this name; assign by hand)"
+    claimed: "§7[Teleport]§r§aGave old name ${0} to ${1}: ${2} homes, ${3} warps"
+  tpa:
+    autoAccepted: "§7[Teleport]§r§bAutomatically accepted the request of §a${0}"
+    arrived: "§7[Teleport]§r§aYou teleported to ${0}"
+    sent: "§7[Teleport]§r§bSent a teleport request to §a${0}"
+    declined: "§7[Teleport]§r§e§a${0} §edeclined your request"
+    sentHere: "§7[Teleport]§r§bAsked §a${0} §bto teleport to you"
+    forced: "§7[Teleport]§r§bTeleporting to §a${0} §bin §a${1} §bseconds"
+    pulled: "§7[Teleport]§r§bBringing §a${0} §bto you in §a${1} §bseconds"
+    expired: "§7[Teleport]§r§eThe request to §a${0} §eexpired"
+    denied: "§7[Teleport]§r§bRequest denied"
+    withdrawn: "§7[Teleport]§r§e§a${0} §ecancelled the request"
+    stopped: "§7[Teleport]§r§bRequest cancelled"
+  tpauto:
+    status: "§7[Teleport]§r§bAutomatic accept is §a${0}§b (${1})"
+    "on": "§7[Teleport]§r§bAutomatic accept on: you are no longer asked when others come to you or bring you"
+    "off": "§7[Teleport]§r§bAutomatic accept off: you are asked every time"
+    default: "§7[Teleport]§r§bNow following the server default (currently: §a${0}§b)"
+    onWord: "on"
+    offWord: "off"
+    ownWord: "your setting"
+    defaultWord: "server default"
+  dnd:
+    "on": "§7[Teleport]§r§bDo not disturb on, for at most §a${0} §bminutes"
+    onUnlimited: "§7[Teleport]§r§bDo not disturb on"
+    "off": "§7[Teleport]§r§bDo not disturb off"
+    expired: "§7[Teleport]§r§bDo not disturb timed out and was turned off"
+  history:
+    arrived: "§7[Teleport]§r§aReturned to the ${0}"
+  spawn:
+    arrived: "§7[Teleport]§r§aTeleported to spawn"
+  home:
+    set: "§7[Teleport]§r§aHome ${0} set!"
+    deleted: "§7[Teleport]§r§aHome deleted!"
+  land:
+    arrived: "§7[Teleport]§r§aTeleported to claim ${0}"
+  point:
+    created: "§7[Teleport]§r§aWarp ${0} created"
+    deleted: "§7[Teleport]§r§aWarp ${0} removed"
+    arrived: "§7[Teleport]§r§bTeleported to warp §a${0} §b( ${1} §b)"
+    usage: "§7[Teleport]§r§7/portal point <set|del> <name> [type]"
+  portal:
+    serverUnavailable: "§7[Teleport]§r§eCross-server destinations are not available yet."
+    reloaded: "§7[Teleport]§r§aSettings, language and data reloaded."
+  world:
+    arrived: "§7[Teleport]§r§aTeleported to world ${0}"
+    loadedArrived: "§7[Teleport]§r§aLoaded and teleported to world ${0}"
+  wild:
+    success: "§7[Teleport]§r§aRandom teleport done"
+ui:
+  options:
+    title: "List options"
+    hint: "${0} items; leave the keyword empty to show all."
+    query: "Keyword"
+    queryHint: "Part of a name"
+    sort: "Sort by"
+    sortDefault: "Default order"
+    sortName: "Name"
+    perPage: "Items per page"
+  search:
+    none: "No name contains '${0}'; use the options at the bottom to search again"
+  page:
+    title: "${0} (${1}/${2})"
+    footer: "§7Page §a${0}§7/§a${1}§7; use §e${2} <page>§7 to turn"
+  common:
+    cancel: "§cCancel"
+  button:
+    teleportList: "Warps"
+    shopboxList: "Shops"
+    regionList: "Regions"
+    landList: "Claims"
+    playerList: "Online players"
+    back: "Back"
+    prevPage: "Previous"
+    options: "Search / sort / page size"
+    nextPage: "Next"
+    pass: "City Pass"
+    pointAdmin: "Manage warps"
+    close: "§cClose"
+    agree: "Accept"
+    refuse: "§cCancel"
+  bar:
+    tpa:
+      ask: "§a${0} §bwants to teleport to you §7— §f/tpaccept §baccept, §f/tpdeny §bdeny §e${1}"
+      here: "§a${0} §bwants you to teleport to them §7— §f/tpaccept §baccept, §f/tpdeny §bdeny §e${1}"
+      force: "§a${0} §bteleports to you in §e${1} §bseconds §7— §f/tpdeny §bto stop"
+      pull: "§a${0} §bbrings you over in §e${1} §bseconds §7— §f/tpdeny §bto stop"
+  portal:
+    title: "Teleport"
+    tpaTitle: "=Teleport request="
+    tpaPrompt: "${0} wants to teleport to you"
+    tpaPromptHere: "${0} wants you to teleport to them"
+    pointList:
+      title: "Warps"
+      hint: ""
+      empty: "There are no public warps"
+    shopboxList:
+      title: "Shops"
+      hint: ""
+      empty: "There are no shops to teleport to"
+    regionList:
+      title: "Regions"
+      hint: ""
+      empty: "There are no regions to teleport to"
+    landList:
+      title: "Claims"
+      hint: ""
+      empty: "You have no claim to teleport to"
+    playerList:
+      title: "Players"
+      hint: ""
+      empty: "No other player is online to teleport to"
+  points:
+    title: "Warp management"
+    prompt: "${0} public warps"
+    add: "Add a warp"
+    list: "Warp list"
+    listing:
+      title: "Warp list"
+      hint: ""
+      empty: "There are no public warps"
+    item: "${0} (${1})"
+    here: "The new warp is made here: ${0} (${1}, ${2}, ${3})"
+    name: "Warp name"
+    namePlaceholder: "Name"
+    type: "Type"
+    detail: "Warp ${0}"
+    detailInfo: "Code: ${2}\nShown as: ${3}\nType: ${0}\nCreator: ${1} (account ${4})\nPosition: ${5}"
+    legacyOwner: "Old data, unclaimed"
+    go: "Go there"
+    delete: "Delete warp"
+    delTitle: "=Delete warp="
+    delConfirm: "Delete warp ${0}?"
+  home:
+    list:
+      title: "Homes"
+      hint: ""
+      empty: "You have no home to teleport to"
+    set:
+      title: "Set a home"
+      here: "Position: ${0} (${1}, ${2}, ${3})\nHomes: ${4}"
+      input: "Home name"
+      placeholder: "Home name"
+    del:
+      title: "Delete home"
+      confirm: "Delete home '${0}'?"
+      button: "§cDelete home"
+    editList:
+      title: "Edit homes"
+      hint: ""
+      empty: "You have no home to edit"
+    edit:
+      title: "Edit home [${0}]"
+      delete: "Delete home"
+      go: "Go to home"
+      back: "Back to list"
+  title:
+    unknownPoint: "§cUnknown warp"
+    unknownHome: "§cUnknown home"
+    invalidHome: "§cInvalid home"
+    unknownRegion: "§cUnknown region"
+    cannotTeleport: "§eCannot teleport"
+    teleporting: "§bTeleporting..."
+  wild:
+    cooldownBar: "[Random teleport] ${0} seconds of cooldown left"
+log:
+  storage:
+    notObject: "§cThe storage setting must be an object (storage.backend: sqlite, json or yaml)"
+    oldType: "§cThe old storage.type is no longer supported; use storage.backend: sqlite, json or yaml"
+    badBackend: "§cstorage.backend only supports sqlite, json or yaml"
+    backendActive: "§cA storage format is already in use; migrate offline instead of only changing the setting"
+    otherDirectory: "§cA storage folder of another format was found; check and migrate explicitly"
+  points:
+    claimed: "§b§a${0} §bjoined and got back §a${1} §bold name warps"
+    joinDispute: "§e§a${0} §ejoined; warps under this name are disputed and were not given back"
+    loaded: "§bLoaded §a${0} §bwarps"
+    closeFailed: "§cClosing warp data failed"
+    saveFailed: "§cSaving warps failed"
+  homes:
+    loaded: "§bLoaded §a${0} §bhomes"
+    saveFailed: "§cSaving homes failed"
+    deleteFailed: "§cDeleting a home failed"
+    claimed: "§b§a${0} §bjoined and got back §a${1} §bold name homes"
+    joinDispute: "§e§a${0} §ejoined; homes under this name are disputed and were not given back"
+  land:
+    unavailable: "§eThe tokaLand teleport API is unavailable; claim teleport paused: §a${0}"
+  reloadFailed: "§cReload failed"
+  plan:
+    missing: "§ePlan was requested but is not ready; use §a/${0} plan mode auto§e to go back to automatic"
+    detected: "§bPlan detected, mode §a${0}§b; view with §a/${1} plan status"
+    configureFailed: "§ePlan setup not completed: §a${0}"
+    ready: "§bPlan teleport information enabled"
+    unsupported: "§ePlan has no DataExtension Builder API; integration skipped"
+    unavailable: "§ePlan integration unavailable: §a${0}"
+  commandTaken: "§eCommand §a/${0} §eis already used by §a${1}§e; this plugin's §a/${0} §eis only reachable as §a/tokaportal:${0}"
+  autoSaveFailed: "§cSaving the automatic accept setting failed"
+  writer:
+    timeout: "§eBackground storage writes timed out; some data may not be written"
+  portalEvent: "Teleport: ${0} from ${1}(${2}) to ${3}(${4})"
+status:
+  feature:
+    PLAYERS: "player data"
+    REGIONS: "regions"
+    LAND: "claims"
+    CITY_PASS: "City Pass"
+  here: "here"
+  pointDefault: "Warp"
+  history:
+    next: "next teleport position"
+    back: "previous teleport position"
+plan:
+  noPermission: '§cYou do not have permission to manage the Plan display.'
+  configured: '§aPlan settings saved; /${0} plan status to view.'
+  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|fields...>'
+  playerHomes: 'Homes'
+  totalHomes: 'Homes on the server'
+  publicPoints: 'Public warps on the server'
