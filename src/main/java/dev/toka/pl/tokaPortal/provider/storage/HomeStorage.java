@@ -1,6 +1,7 @@
 package dev.toka.pl.tokaPortal.provider.storage;
 
 import cn.nukkit.utils.ConfigSection;
+import dev.toka.pl.tokaPortal.point.HomePoint;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.ToNumberPolicy;
@@ -23,11 +24,15 @@ public interface HomeStorage extends AutoCloseable {
         ConfigSection root = new ConfigSection(toMap(map));
         Object entries = root.get("homes");
         if (!(entries instanceof List<?> list)) throw new IOException("Home data has no homes list.");
-        Set<String> names = new HashSet<>();
+        Map<UUID, Set<String>> namesByOwner = new HashMap<>();
         for (Object entry : list) {
             if (!(entry instanceof Map<?, ?> home)) throw new IOException("Home entry has an invalid format.");
             String name = requiredString(home, "name");
-            if (!names.add(name)) throw new IOException("Duplicate home name: " + name);
+            Object rawOwner = home.get("owner");
+            UUID owner = rawOwner instanceof String text ? HomePoint.parseUuid(text) : null;
+            if (!namesByOwner.computeIfAbsent(owner, ignored -> new HashSet<>()).add(name)) {
+                throw new IOException("Duplicate home name for the same owner: " + name);
+            }
             requiredString(home, "creator");
             // owner（UUID 字串）與 ownerName 為選填；舊資料沒有
             for (String key : List.of("owner", "ownerName")) {

@@ -5,6 +5,23 @@
 # 伺服器擁有者可把同名檔放進 plugins/tokaPortal/lang/ 覆蓋個別文字。
 language: zh-TW
 
+# 私人住家。修改後可用 /portal reload 套用。
+homes:
+  # false 停用住家指令及選單操作；已儲存的住家會保留。
+  enabled: true
+  # 有 tokaportal.home.use 的玩家可建立的住家數，至少 1。
+  default-limit: 3
+  # 有 tokaportal.home.expanded 的玩家使用此上限，最低為 default-limit。
+  # 降低上限不會刪除住家，只會限制新增。
+  expanded-limit: 6
+  # unrestricted：不限區域，不需要 tokaRegions。
+  # allow-list：僅可在下列 tokaRegions 區域新設住家。
+  # 選用 allow-list 時，區域清單空白或 tokaRegions 未啟用會暫停新增。
+  # 區域規則只影響 /home set，不影響既有住家的管理或回家。
+  creation-region-mode: unrestricted
+  # 只在伺服器本機填入區域名稱，大小寫須與 tokaRegions 相同。
+  allowed-regions: []
+
 # 不能拿來當住家、傳送點名稱的字（不分大小寫）。這些字是指令的關鍵字，例如 /tph help 會顯示說明；
 # 禁止它們被取成名稱，就不會發生「名稱被當成關鍵字」的情況。已經存在的同名住家不受影響。
 reserved-names:
@@ -24,7 +41,7 @@ storage:
 # 例如 worlds: [resource, nether]；列表是空的就沒有任何世界可以使用。
 wild:
   # 可以使用 /wild 的世界名稱清單。
-  worlds: [resource]
+  worlds: []
   # 冷卻秒數：1 到 86400 的整數，預設 40。
   cooldown-seconds: 40
   # 以目前位置為中心的隨機範圍（格）：1 到 10000 的整數，預設 375。
@@ -44,7 +61,7 @@ tpa:
     # 是否另外彈出同意視窗（舊做法）。預設 false，只用頂端倒數條，不打斷對方；可填 true 或 false。
     window: false
   force:
-    # 強制傳送（權限 tokaportal.tpa.force，或贊助者身分 toka.identity.sponsor）的等待秒數：3 到 60 的整數，預設 10。
+    # 強制傳送（權限 tokaportal.tpa.force）的等待秒數：3 到 60 的整數，預設 10。
     # 這段時間對方頂端會顯示倒數，可用 /tpdeny 阻止；時間到且未阻止就傳送。勿擾（/dnd）擋不住強制傳送。
     delay-seconds: 10
   auto-accept:
@@ -52,7 +69,7 @@ tpa:
     # 玩家可用 /tpauto on、off 覆寫自己的設定，/tpauto default 回到這個預設；勿擾（/dnd）開啟時仍會拒絕。
     default: false
   silent:
-    # 靜默傳送（權限 tokaportal.tpa.silent，或 OP／管理員身分 toka.identity.admin）抵達後隱身的秒數：1 到 600 的整數，預設 30。
+    # 靜默傳送（權限 tokaportal.tpa.silent）抵達後隱身的秒數：1 到 600 的整數，預設 30。
     # 靜默傳送不通知對方、沒有倒數、不受勿擾影響。
     invisible-seconds: 30
 

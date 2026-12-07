@@ -34,7 +34,7 @@ cmd:
     desc: "Do not disturb: receive no teleport requests"
     usage: "/dnd [on|off]"
   tph:
-    desc: "Teleport to a home"
+    desc: "Teleport to one of your homes"
     usage: "/tph [home name]"
   tpl:
     desc: "Teleport to a claim"
@@ -76,7 +76,7 @@ help:
     - "§e/back §7- §bReturn to the previous teleport position"
     - "§e/back help §7- §bShow this help"
   home:
-    - "§6=== §f§l/home help (admins only)§r §6==="
+    - "§6=== §f§l/home help§r §6==="
     - "§e/home §7- §bOpen the home list and teleport"
     - "§e/home list §7- §bOpen the home list and teleport"
     - "§e/home edit §7- §bOpen the home edit list"
@@ -130,8 +130,8 @@ help:
     - "§e/dnd [on|off] §7- §bDo not disturb: while on, nobody can send you requests; no argument toggles it"
     - "§e/dnd help §7- §bShow this help"
   tph:
-    - "§6=== §f§l/tph help (admins only)§r §6==="
-    - "§e/tph <home name> §7- §bTeleport to a home"
+    - "§6=== §f§l/tph help§r §6==="
+    - "§e/tph <home name> §7- §bTeleport to one of your homes"
     - "§e/tph §7- §bOpen the home list"
     - "§e/tph help §7- §bShow this help"
   tpl:
@@ -168,9 +168,10 @@ err:
     notFound: "§7[Teleport]§r§cPlayer §a${0}§c not found"
   legacy:
     notFound: "§7[Teleport]§r§cNo old name home or warp called §a${0}"
+    homeNameConflict: "§7[Teleport]§r§cThe recipient already owns a home with that name. The old home was kept. Resolve the name conflict and try again."
   playerOnly: "§7[Teleport]§r§cUse this command in game"
   noPermission: "§7[Teleport]§r§cNot enough permission"
-  homeAdminOnly: "§7[Teleport]§r§cHomes are for admins only."
+
   featureOff: "§7[Teleport]§r§cThis is not available: §a${0}§c is missing."
   worldNotLoaded: "§7[Teleport]§r§cThe destination world is not loaded."
   regionUnknown: "§7[Teleport]§r§cRegion §a${0}§c not found; regions you can go to: §a${1}"
@@ -195,6 +196,9 @@ err:
     nameInvalid: "§7[Teleport]§r§cA home name is 1 to 32 characters, without control characters or §."
     reservedName: "§7[Teleport]§r§c'§a${0}§c' is reserved and cannot be a home name."
     exists: "§7[Teleport]§r§cA home with that name already exists."
+    disabled: "§7[Teleport]§r§cPrivate homes are currently unavailable."
+    limit: "§7[Teleport]§r§cYou have reached your limit of ${0} homes. Delete a home first."
+    regionUnavailable: "§7[Teleport]§r§cThe home region settings are unavailable. You cannot set a home yet."
     regionDenied: "§7[Teleport]§r§cHomes cannot be set in this region."
     saveFailed: "§7[Teleport]§r§cSaving failed; the home was not created."
     deleteFailed: "§7[Teleport]§r§cSaving failed; the home was not deleted."
@@ -374,7 +378,7 @@ ui:
       empty: "You have no home to teleport to"
     set:
       title: "Set a home"
-      here: "Position: ${0} (${1}, ${2}, ${3})\nHomes: ${4}"
+      here: "Position: ${0} (${1}, ${2}, ${3})\nHomes: ${4} / ${5}"
       input: "Home name"
       placeholder: "Home name"
     del:

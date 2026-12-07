@@ -8,12 +8,10 @@ import cn.nukkit.command.data.CommandParamType;
 import cn.nukkit.command.data.CommandParameter;
 import dev.toka.pl.tokaPortal.Main;
 import dev.toka.pl.tokaPortal.form.home.HomeWindows;
-import dev.toka.pl.tokaPortal.integration.Services;
+import dev.toka.pl.tokaPortal.utils.HomeRules;
 import dev.toka.pl.tokaPortal.utils.Portal;
 
 import java.util.Locale;
-
-import static dev.toka.pl.tokaPortal.integration.Services.getPlayerInfo;
 
 /** /home: list, set, edit and delete homes. */
 public class HomeCommand extends Command {
@@ -25,9 +23,7 @@ public class HomeCommand extends Command {
 
     @Override
     public CommandDataVersions generateCustomCommandData(Player player) {
-        if (!Services.has(Services.Feature.PLAYERS)
-                || !Services.has(Services.Feature.REGIONS)) return null;
-        if (!player.isOp() && !getPlayerInfo(player).isTopQuanXian()) return null;
+        if (!HomeRules.availableTo(player)) return null;
         var data = super.generateCustomCommandData(player);
         var names = CommandSuggestions.homeNames(player);
         var basic = new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), true, "TokaPortalHomeView", java.util.List.of("list", "edit"))};
@@ -49,15 +45,11 @@ public class HomeCommand extends Command {
             Main.help(sender, "home");
             return true;
         }
-        if (!Services.require(sender, Services.Feature.PLAYERS, Services.Feature.REGIONS)) return false;
         if (!(sender instanceof Player player)) {
             sender.sendMessage(Main.text("err.playerOnly"));
             return false;
         }
-        if (!player.isOp() && !getPlayerInfo(player).isTopQuanXian()) {
-            player.sendMessage(Main.text("err.homeAdminOnly"));
-            return false;
-        }
+        if (!HomeRules.require(player)) return false;
         String name = args.length == 2 ? args[1] : null;
         switch (action) {
             case "set" -> {
