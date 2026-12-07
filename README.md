@@ -19,11 +19,17 @@
 4. 到野外：在開放的世界輸入 `/wild`。
 5. 不想被打擾：`/dnd on`，結束時 `/dnd off`。
 
-### 住家（管理員）
+### 私人住家
 
-1. 安裝 tokaRegions，站在允許設定住家的區域。
-2. 輸入 `/home set <名稱>`。
-3. 用 `/tph <名稱>` 回家；`/home edit` 可編輯或刪除。
+1. 站在要儲存的位置，輸入 `/home set <名稱>`。一般玩家預設可設定 3 個。
+2. 輸入 `/tph` 打開自己的住家清單，或用 `/tph <名稱>` 直接回去。
+3. 輸入 `/home edit` 開啟管理選單，或用 `/home del <名稱>` 選擇要刪除的住家並確認。
+
+不同玩家可以使用相同的住家名稱。住家是私人傳送點，床的原版重生點維持原有行為。
+
+伺服器可用 `homes.enabled` 停用住家。預設可以在任意區域設定住家，回家仍受伺服器的傳送規則限制。
+若只想開放指定區域，請在伺服器的 `config.yml` 將 `homes.creation-region-mode` 設為 `allow-list`，在 `homes.allowed-regions` 填入區域名稱並啟用 tokaRegions。
+從舊版升級時，請在啟動新版前補上這些設定，以維持原有的新設地點限制。
 
 ## 主要功能
 
@@ -32,7 +38,7 @@
 - **公共傳送點**：管理員在現在的位置建立，全體玩家都能從選單或指令前往。
 - **來回傳送**：每次傳送都會記錄，可用 `/back`、`/next` 在前後位置之間移動。
 - **隨機傳送**：`/wild` 在指定世界內隨機找安全落點，有冷卻時間。
-- **住家**：管理員可設定、編輯、刪除及傳送住家，需安裝 tokaRegions。
+- **住家**：玩家可設定、查看、刪除和傳送到自己的住家。
 
 ## 玩家指令
 
@@ -51,6 +57,8 @@
 | `/back`、`/next` | 返回前一個／前往下一個傳送位置 |
 | `/tpl [領地名稱或 UUID]` | 傳送到可使用的領地；`/land list` 查 UUID，名稱重複時請用 UUID |
 | `/wild` | 在允許的世界內隨機傳送，並顯示冷卻 |
+| `/home [list｜set｜del｜edit] [名稱]` | 設定、查看或刪除自己的住家 |
+| `/tph [名稱]` | 傳送到自己的住家，省略名稱時開啟清單 |
 
 所有指令都可加 `help` 查看說明，例如 `/tpa help`。
 
@@ -61,9 +69,8 @@
 | `/portal point set` | `/portal point set <名稱> [類型]` | 在目前位置建立公共傳送點；類型 `point`（預設）列於「傳送點列表」，`shopbox` 列於「SHOPBOX 傳送列表」 | `tokaPortal.points.manage` |
 | `/portal point del` | `/portal point del <名稱>` | 刪除傳送點（建立者或 OP） | `tokaPortal.points.manage` |
 | `/portal legacy list` | `/portal legacy list [頁]` | 列出尚未對應玩家 UUID 的舊名稱住家與傳送點，清單標示類型，主控台可用 | OP |
-| `/portal legacy claim` | `/portal legacy claim <名稱> <玩家>` | 把該舊名稱的住家與傳送點全部交給指定玩家，有爭議的也可用此指令處理 | OP |
+| `/portal legacy claim` | `/portal legacy claim <名稱> <玩家>` | 把該舊名稱的住家與傳送點交給指定玩家，撞名的住家會保留 | OP |
 | `/tpw` | `/tpw <世界名稱>` | 傳送到世界的安全出生點，世界未載入會先載入 | OP |
-| `/home`、`/tph` | `/home [list｜set｜del｜edit] [名稱]`、`/tph [名稱]` | 住家管理與傳送 | OP 或管理員身分 |
 
 `tokaPortal.points.manage` 預設只有 OP。傳送點名稱不可使用 `reserved-names` 內的字。
 ## 玩家傳送（/tpa）
@@ -85,9 +92,9 @@
 
 ## 住家與傳送點擁有者 UUID
 
-住家以玩家 UUID 為擁有者，改名後仍找得到；`ownerName` 只是最後已知名稱，玩家登入時自動更新，`creator` 欄位照寫同樣的名稱，舊版 jar 仍可讀取。
+住家以玩家 UUID 為擁有者，改名後仍找得到；`ownerName` 是最後已知名稱，玩家登入時自動更新。啟用跨玩家同名住家後，舊版插件無法讀取含跨玩家同名的住家資料，升級前請先備份。
 舊資料只有名稱，啟動時會在背景依序以線上玩家、選用的 tokaProfiles／tokaEconomy、伺服器玩家檔對應 UUID，結果寫在後台。
-查不到的住家維持「僅名稱」，同名玩家登入時自動取回；若同名已有不同玩家的住家則視為爭議，不自動處理，請用 `/portal legacy` 指令處理。
+查不到的住家維持「僅名稱」，可在玩家登入後取回。有歸屬爭議的項目由 OP 用 `/portal legacy` 處理。若接收者已有同名住家，舊住家會留待處理，現有住家不會被覆寫。
 公共傳送點採同樣規則：沒有 `owner` 的舊點依同樣順序解析並寫入 `owner`，`creator` 照寫為最後已知名稱；刪除等擁有者判斷有 `owner` 時以 UUID 為準，尚未對應的舊點仍以名稱比對。
 
 ## 設定 config.yml
@@ -96,9 +103,14 @@
 
 | key | 說明 |
 | --- | --- |
-| `language` | 訊息語言 |
+| `language` | 訊息與選單語言，內建繁中 `zh-TW`（預設）與英文 `en-US` |
+| `homes.enabled` | 住家功能總開關，預設開啟 |
+| `homes.default-limit` | 一般玩家名額，預設 3，至少 1 |
+| `homes.expanded-limit` | 有 `tokaportal.home.expanded` 的玩家名額，預設 6，至少與一般名額相同 |
+| `homes.creation-region-mode` | `unrestricted`（預設）或 `allow-list`，只影響新設住家 |
+| `homes.allowed-regions` | 指定區域模式使用的區域名稱清單，預設空白，區分大小寫 |
 | `reserved-names` | 不可當作住家或傳送點名稱的字 |
-| `wild.worlds` | 可使用 `/wild` 的世界；清單留空則所有世界都不能用 |
+| `wild.worlds` | 可使用 `/wild` 的世界，預設空白，需由伺服器自行填入 |
 | `wild.cooldown-seconds` | `/wild` 冷卻秒數（1–86400） |
 | `wild.radius` | 以目前位置為中心的隨機範圍（格） |
 | `wild.attempts` | 找不到安全落點時的重試次數 |
@@ -127,9 +139,11 @@
 ## 疑難排解
 
 - **`/wild` 說只能在特定世界使用？** 請在 `wild.worlds` 加入該世界的資料夾名稱。
-- **住家指令無法使用？** 住家僅限管理員，且需安裝 tokaRegions。
+- **住家指令無法使用？** 檢查 `homes.enabled` 與 `tokaportal.home.use`。如果只有設定住家失敗，請檢查名額與區域模式。
+- **如何增加某個身分組的名額？** 在權限管理插件授予該組 `tokaportal.home.expanded`，用 `homes.expanded-limit` 調整名額。降低上限後，玩家仍可使用既有住家。
+- **指定區域模式無法使用？** 確認 tokaRegions 已啟用且清單有值。區域名稱區分大小寫。
 - **領地清單只顯示部分資料？** tokaLand 只列出已確認為本人 UUID 擁有的領地；未完成身分對照的資料等待玩家登入後由 tokaProfiles 取回。
-- **沒有 tokaRegions 能用嗎？** 可以，傳送選單、`/tpa`、傳送點、`/back`、`/wild` 都不受影響。
+- **沒有 tokaRegions 能用嗎？** 可以，傳送選單、`/tpa`、傳送點、`/back`、`/wild` 都可照常使用。住家在不限區域模式下也可使用。
 
 ### Plan 整合
 
@@ -158,7 +172,7 @@
 | tokaEconomy | 舊資料的名稱對應玩家 |
 | tokaLand | 領地傳送 |
 | tokaProfiles | 城市通、舊資料的名稱對應玩家 |
-| tokaRegions | 區域傳送、住家 |
+| tokaRegions | 區域傳送、住家指定區域模式 |
 | Plan | 統計展示 |
 
 jar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。

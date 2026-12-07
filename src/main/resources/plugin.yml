@@ -25,6 +25,14 @@ softdepend: [tokaRegions, tokaLand, tokaDisplay, tokaEconomy, tokaProfiles, Plan
 
 
 permissions:
+  tokaportal.home.use:
+    description: 管理自己的私人住家與回家
+    default: true
+
+  tokaportal.home.expanded:
+    description: 使用較高的私人住家數量上限
+    default: false
+
   tokaPortal.points.manage:
     description: 管理公共傳送點
     default: op

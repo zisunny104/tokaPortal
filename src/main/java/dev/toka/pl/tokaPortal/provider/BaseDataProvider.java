@@ -52,7 +52,7 @@ public class BaseDataProvider {
 
     /** Adds a home owned by the player; the name must be free. */
     public void addHomePoint(String name, Player owner, Location at) {
-        if (getHomePoint(name) != null) throw new IllegalArgumentException("Duplicate home name.");
+        if (getHomePoint(owner.getUniqueId(), name) != null) throw new IllegalArgumentException("Duplicate home name.");
         int id = homes.isEmpty() ? 0 : Collections.max(homes.keySet()) + 1;
         Map<Integer, HomePoint> next = new LinkedHashMap<>(homes);
         next.put(id, new HomePoint(id, name, "home", owner.getUniqueId(), owner.getName(), at));
@@ -61,6 +61,14 @@ public class BaseDataProvider {
 
     public HomePoint getHomePoint(String name) {
         for (HomePoint home : homes.values()) if (home.getName().equals(name)) return home;
+        return null;
+    }
+
+    public HomePoint getHomePoint(UUID owner, String name) {
+        if (owner == null) return null;
+        for (HomePoint home : homes.values()) {
+            if (owner.equals(home.getOwner()) && home.getName().equals(name)) return home;
+        }
         return null;
     }
 
@@ -109,7 +117,11 @@ public class BaseDataProvider {
     public int claimLegacy(String name, UUID owner, String ownerName) {
         int claimed = 0;
         for (HomePoint home : homes.values()) {
-            if (home.isLegacy() && lower(home.getOwnerName()).equals(lower(name))) { home.claim(owner, ownerName); claimed++; }
+            if (home.isLegacy() && lower(home.getOwnerName()).equals(lower(name))
+                    && getHomePoint(owner, home.getName()) == null) {
+                home.claim(owner, ownerName);
+                claimed++;
+            }
         }
         if (claimed > 0) persist(homes);
         return claimed;
@@ -124,7 +136,7 @@ public class BaseDataProvider {
             if (id.equals(home.getOwner())) {
                 if (!name.equals(home.getOwnerName())) { home.setOwnerName(name); renamed++; }
             } else if (home.isLegacy() && lower(home.getOwnerName()).equals(key)) {
-                if (conflict) disputed = true;
+                if (conflict || getHomePoint(id, home.getName()) != null) disputed = true;
                 else { home.claim(id, name); claimed++; }
             }
         }
@@ -133,7 +145,7 @@ public class BaseDataProvider {
     }
 
     public void delHomePoint(HomePoint home) {
-        if (!homes.containsKey(home.getId())) return;
+        if (homes.get(home.getId()) != home) return;
         Map<Integer, HomePoint> next = new LinkedHashMap<>(homes);
         next.remove(home.getId());
         commit(next);

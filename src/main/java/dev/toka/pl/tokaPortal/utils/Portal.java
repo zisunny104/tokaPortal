@@ -13,7 +13,6 @@ import dev.toka.pl.tokaPortal.integration.Services.PlayerInfo;
 import dev.toka.pl.tokaPortal.point.teleportPoint;
 import dev.toka.pl.tokaPortal.integration.Services.Region;
 
-import java.util.Set;
 import dev.toka.pl.tokaPortal.integration.Services;
 import dev.toka.pl.tokaPortal.integration.LandIntegration;
 import static dev.toka.pl.tokaPortal.integration.Services.Feature.*;
@@ -27,9 +26,6 @@ import static dev.toka.pl.tokaPortal.integration.Services.Region.getRegion;
 import static dev.toka.pl.tokaPortal.integration.Services.callEvent;
 
 public class Portal implements Listener {
-    /** 可以新增住家的區域(Region) */
-    private static final Set<String> HOME_REGIONS = Set.of("v1", "v2", "v3", "v4", "HePingZhiDi");
-
     public static void toPoint(String pointName, Player player) {
 
         toPoint(getPoint(pointName), player);
@@ -48,7 +44,7 @@ public class Portal implements Listener {
 
     /** Teleports the player to a home of their own. */
     public static void toPoint(HomePoint home, Player player) {
-        if (player == null || !canUseHome(player)) return;
+        if (player == null || !HomeRules.require(player)) return;
         if (home != null && home.isCreator(player)) {
             portal(player, home.getLocation(), home.getName());
             return;
@@ -138,7 +134,7 @@ public class Portal implements Listener {
     }
 
     public static void setHome(Player player, String name) {
-        if (!canUseHome(player)) return;
+        if (!HomeRules.require(player)) return;
         PlayerInfo pli = getPlayerInfo(player);
         String problem = homeProblem(pli, name);
         if (problem != null) {
@@ -160,21 +156,26 @@ public class Portal implements Listener {
         if (name == null || name.isBlank()) return Main.text("err.home.nameEmpty");
         if (!isValidName(name)) return Main.text("err.home.nameInvalid");
         if (isReservedName(name)) return Main.text("err.home.reservedName", name.strip());
-        if (getProvider().getHomePoint(name) != null) return Main.text("err.home.exists");
-        var region = pli.getRegion();
-        return region != null && HOME_REGIONS.contains(region.getName()) ? null : Main.text("err.home.regionDenied");
+        Player player = pli.getPlayer();
+        var owner = player.getUniqueId();
+        if (getProvider().getHomePoint(owner, name) != null) return Main.text("err.home.exists");
+        int limit = HomeRules.limit(player);
+        if (getProvider().getHomePointsByOwner(owner).length >= limit) return Main.text("err.home.limit", limit);
+        String restriction = HomeRules.creationRegionProblem(player);
+        return restriction == null ? null : Main.text(restriction);
     }
 
     public static void delHome(Player player, String name) {
-        HomePoint home = getProvider().getHomePoint(name);
-        if (home == null) getPlayerInfo(player).sendText(Main.text("err.home.delNotFound"));
+        if (!HomeRules.require(player)) return;
+        HomePoint home = getProvider().getHomePoint(player.getUniqueId(), name);
+        if (home == null) player.sendMessage(Main.text("err.home.delNotFound"));
         else delHome(player, home);
     }
 
     public static void delHome(Player player, HomePoint home) {
-        if (!canUseHome(player)) return;
+        if (!HomeRules.require(player)) return;
         PlayerInfo pli = getPlayerInfo(player);
-        if (home == null || !home.isCreator(player)) {
+        if (home == null || getProvider().getHomePoint(player.getUniqueId(), home.getName()) != home) {
             pli.sendText(Main.text("err.home.unknown"));
             return;
         }
@@ -188,10 +189,4 @@ public class Portal implements Listener {
         player.sendCommandData();
     }
 
-    private static boolean canUseHome(Player player) {
-        if (!Services.require(player, PLAYERS, REGIONS)) return false;
-        if (player.isOp() || getPlayerInfo(player).isTopQuanXian()) return true;
-        player.sendMessage(Main.text("err.homeAdminOnly"));
-        return false;
-    }
 }

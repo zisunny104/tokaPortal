@@ -66,6 +66,37 @@ class BaseDataProviderTest {
         return null;
     }
 
+    @Test void sameHomeNameIsPrivateAndReloadsForBothOwners() throws Exception {
+        storage.document.set("homes", List.of(
+                home("base", "Alice", ALICE.toString()),
+                home("base", "Bob", BOB.toString())));
+        storage.document = HomeStorage.validate(storage.document);
+        provider.reload();
+
+        assertEquals(ALICE, provider.getHomePoint(ALICE, "base").getOwner());
+        assertEquals(BOB, provider.getHomePoint(BOB, "base").getOwner());
+        assertNull(provider.getHomePoint(OTHER, "base"));
+
+        provider.delHomePoint(provider.getHomePoint(ALICE, "base"));
+        assertTrue(writer.drain(5000));
+        provider.reload();
+        assertNull(provider.getHomePoint(ALICE, "base"));
+        assertEquals(BOB, provider.getHomePoint(BOB, "base").getOwner());
+    }
+
+    @Test void legacyClaimLeavesSameNameConflictUnresolved() throws Exception {
+        storage.document.set("homes", List.of(
+                home("base", "Alice", ALICE.toString()),
+                home("base", "Alice", null)));
+        storage.document = HomeStorage.validate(storage.document);
+        provider.reload();
+
+        assertTrue(provider.onPlayerJoin(ALICE, "Alice").disputed());
+        assertEquals(0, provider.claimLegacy("Alice", ALICE, "Alice"));
+        assertEquals(1, provider.getHomePointsByOwner(ALICE).length);
+        assertEquals(1, provider.legacyGroups().size());
+    }
+
     @Test void renamedPlayerKeepsHomes() {
         var joined = provider.onPlayerJoin(ALICE, "Alicia");
         assertEquals(1, joined.renamed());

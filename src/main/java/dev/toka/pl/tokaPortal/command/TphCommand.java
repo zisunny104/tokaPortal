@@ -8,10 +8,8 @@ import cn.nukkit.command.data.CommandParamType;
 import cn.nukkit.command.data.CommandParameter;
 import dev.toka.pl.tokaPortal.Main;
 import dev.toka.pl.tokaPortal.form.home.HomeWindows;
-import dev.toka.pl.tokaPortal.integration.Services;
+import dev.toka.pl.tokaPortal.utils.HomeRules;
 import dev.toka.pl.tokaPortal.utils.Portal;
-
-import static dev.toka.pl.tokaPortal.integration.Services.getPlayerInfo;
 
 /** /tph: teleport to a home by name, or open the list of homes. */
 public class TphCommand extends Command {
@@ -24,9 +22,7 @@ public class TphCommand extends Command {
 
     @Override
     public CommandDataVersions generateCustomCommandData(Player player) {
-        if (!Services.has(Services.Feature.PLAYERS)
-                || !Services.has(Services.Feature.REGIONS)) return null;
-        if (!player.isOp() && !getPlayerInfo(player).isTopQuanXian()) return null;
+        if (!HomeRules.availableTo(player)) return null;
         var data = super.generateCustomCommandData(player);
         var names = CommandSuggestions.homeNames(player);
         var manual = new CommandParameter[]{CommandParameter.newType(Main.text("param.homeName"), true, CommandParamType.STRING)};
@@ -38,27 +34,24 @@ public class TphCommand extends Command {
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
         // a home that is really called "help" still wins over the help text
-        if (args.length > 0 && args[0].equalsIgnoreCase("help") && Main.getProvider().getHomePoint(args[0]) == null) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("help")
+                && (!(sender instanceof Player player) || !HomeRules.availableTo(player)
+                || Main.getProvider().getHomePoint(player.getUniqueId(), args[0]) == null)) {
             Main.help(sender, "tph");
             return true;
         }
-        if (!Services.require(sender, Services.Feature.PLAYERS, Services.Feature.REGIONS)) return false;
         if (!(sender instanceof Player player)) {
             sender.sendMessage(Main.text("err.playerOnly"));
             return false;
         }
-        var info = getPlayerInfo(player);
-        if (!player.isOp() && !info.isTopQuanXian()) {
-            player.sendMessage(Main.text("err.homeAdminOnly"));
-            return false;
-        }
+        if (!HomeRules.require(player)) return false;
         if (args.length == 0) {
             HomeWindows.sendList(player);
             return false;
         }
-        var home = Main.getProvider().getHomePoint(args[0]);
+        var home = Main.getProvider().getHomePoint(player.getUniqueId(), args[0]);
         if (home == null) {
-            info.sendText(Main.text("err.home.notFound", args[0]));
+            player.sendMessage(Main.text("err.home.notFound", args[0]));
             return false;
         }
         Portal.toPoint(home, player);

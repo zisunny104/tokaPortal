@@ -230,7 +230,13 @@ public class PortalCommand extends Command {
             int homes = current.claimLegacy(legacyName, found.get(), shown);
             var currentPoints = Main.getInstance().getPublicPoints();
             int claimedPoints = currentPoints == null ? 0 : currentPoints.claimLegacy(legacyName, found.get(), shown);
-            sender.sendMessage(homes + claimedPoints > 0 ? Main.text("msg.legacy.claimed", legacyName, shown, homes, claimedPoints) : Main.text("err.legacy.notFound", legacyName));
+            boolean remainingHomes = current.legacyGroups().stream().anyMatch(group -> group.name().equalsIgnoreCase(legacyName));
+            if (homes + claimedPoints > 0) {
+                sender.sendMessage(Main.text("msg.legacy.claimed", legacyName, shown, homes, claimedPoints));
+            } else if (!remainingHomes) {
+                sender.sendMessage(Main.text("err.legacy.notFound", legacyName));
+            }
+            if (remainingHomes) sender.sendMessage(Main.text("err.legacy.homeNameConflict"));
         });
     }
 }
