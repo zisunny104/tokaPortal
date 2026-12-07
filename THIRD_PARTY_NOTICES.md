@@ -6,8 +6,8 @@
 
 | 套件 | 授權 |
 | --- | --- |
-| [tokaStorage](https://github.com/zisunny104/tokaStorage) | GNU GPL 3.0 |
-| [tokaI18n](https://github.com/zisunny104/tokaI18n) | GNU GPL 3.0 |
+| [tokaStorage](https://github.com/zisunny104/tokaStorage) | GPL-3.0-only |
+| [tokaI18n](https://github.com/zisunny104/tokaI18n) | GPL-3.0-only |
 | [Gson](https://github.com/google/gson) | Apache License 2.0 |
 | [SnakeYAML](https://bitbucket.org/snakeyaml/snakeyaml) | Apache License 2.0 |
 | [SLF4J API](https://www.slf4j.org/) | MIT |
@@ -19,5 +19,6 @@ SQLite JDBC 未經修改。授權與聲明：[LICENSE](licenses/sqlite-jdbc-LICE
 
 | 項目 | 授權 |
 | --- | --- |
-| [Nukkit](https://github.com/CloudburstMC/Nukkit)（使用其 [分支](https://github.com/zisunny104/Nukkit)） | GNU GPL 3.0 |
+| [Nukkit](https://github.com/CloudburstMC/Nukkit)（使用其 [分支](https://github.com/zisunny104/Nukkit)） | GPL-3.0-only |
 | [Plan API](https://github.com/plan-player-analytics/Plan) | GNU LGPL 3.0 |
+\n專案採用 [GPL-3.0-only](LICENSE)，歷史 MIT 授權與著作權聲明見 [LICENSE-MIT](LICENSE-MIT)。

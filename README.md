@@ -171,3 +171,5 @@ Java 版本見 `pom.xml`。建置：`build.ps1`。
 
 - 感謝 [Ethan940114](https://github.com/Ethan940114) 早期參與住家功能與資料儲存的開發。
 - 第三方軟體的授權與來源見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+[授權沿革與致謝](ACKNOWLEDGMENTS.md)
