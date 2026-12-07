@@ -1,7 +1,7 @@
 # tokaPortal 設定檔。修改後執行 /portal reload 或重新啟動伺服器。
 
 # 顯示語言：決定插件訊息、表單與後台文字的語言（對應 lang/<語言>.yml）。
-# 目前只提供 zh-TW（繁體中文）；填入尚未提供的語言時，找不到的文字會退回 en-US，再退回顯示 key。
+# 提供 zh-TW（繁體中文）與 en-US；填入尚未提供的語言時，找不到的文字會退回 en-US，再退回顯示 key。
 # 伺服器擁有者可把同名檔放進 plugins/tokaPortal/lang/ 覆蓋個別文字。
 language: zh-TW
 

@@ -49,7 +49,6 @@ public final class PublicPoints implements AutoCloseable {
   for(int i=0;i<list.size();i++)if(list.get(i).getAsJsonObject().get("name").getAsString().equals(name)){list.set(i,row);found=true;break;}
   if(!found)return false;persist(normalize(next));return true;
  }
- public synchronized String snapshotJson(){return state.toString();}
  public synchronized boolean verify(String json){return state.equals(normalize(JsonParser.parseString(json).getAsJsonObject()));}
  public synchronized int replaceIfEmptyOrEqual(String json)throws IOException{
   JsonObject next=normalize(JsonParser.parseString(json).getAsJsonObject());

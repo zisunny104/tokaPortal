@@ -21,4 +21,5 @@ SQLite JDBC 未經修改。授權與聲明：[LICENSE](licenses/sqlite-jdbc-LICE
 | --- | --- |
 | [Nukkit](https://github.com/CloudburstMC/Nukkit)（使用其 [分支](https://github.com/zisunny104/Nukkit)） | GPL-3.0-only |
 | [Plan API](https://github.com/plan-player-analytics/Plan) | GNU LGPL 3.0 |
-\n專案採用 [GPL-3.0-only](LICENSE)，歷史 MIT 授權與著作權聲明見 [LICENSE-MIT](LICENSE-MIT)。
+
+專案採用 [GPL-3.0-only](LICENSE)，歷史 MIT 授權與著作權聲明見 [LICENSE-MIT](LICENSE-MIT)。
