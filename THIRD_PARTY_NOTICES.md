@@ -1,41 +1,23 @@
 # 第三方授權與來源
 
-查核日期：2026-10-03。本文件記錄已查得的上游條款與本專案的使用方式，並非完整法律合規認證。
+本專案以 GNU GPL 3.0 授權。早期以 MIT 發布的版本仍適用 MIT。第三方軟體依各自的授權。本文件不是法律意見。
 
-## tokaPortal 原專案
+## 包含於 jar
 
-來源：https://github.com/zisunny104/tokaPortal
+| 套件 | 授權 |
+| --- | --- |
+| [tokaStorage](https://github.com/zisunny104/tokaStorage) | GNU GPL 3.0 |
+| [tokaI18n](https://github.com/zisunny104/tokaI18n) | GNU GPL 3.0 |
+| [Gson](https://github.com/google/gson) | Apache License 2.0 |
+| [SnakeYAML](https://bitbucket.org/snakeyaml/snakeyaml) | Apache License 2.0 |
+| [SLF4J API](https://www.slf4j.org/) | MIT |
+| [SQLite JDBC](https://github.com/xerial/sqlite-jdbc) | Apache License 2.0；原 Zentus 程式碼為 BSD-2-Clause，SQLite 核心為公有領域 |
 
-查核時原倉庫未提供 LICENSE。本次依專案維護者指示為專案程式碼加入 MIT 授權；第三方程式碼仍受原有條款約束。
+SQLite JDBC 未經修改。授權與聲明：[LICENSE](licenses/sqlite-jdbc-LICENSE.txt)、[Zentus LICENSE](licenses/sqlite-jdbc-LICENSE.zentus.txt)、[NOTICE](licenses/sqlite-jdbc-NOTICE.txt)，亦放入 jar 的 `META-INF/licenses/`。
 
-## Nukkit PetteriM1 Edition
+## 編譯與執行時使用（不包含於 jar）
 
-- 上游：https://github.com/PetteriM1/NukkitPetteriM1Edition
-- 授權：https://github.com/PetteriM1/NukkitPetteriM1Edition/blob/release/LICENSE
-- 查得授權：GNU GPL version 3。
-- 使用版本：官方發行版 4511；本機 Maven 座標 `cn.nukkit:Nukkit:PM1E-4511`。
-- 使用方式：伺服器核心與 provided 依賴，未將核心及其內部依賴打包至 tokaPortal JAR。
-
-查核透過 GitHub license API 與 LICENSE 全文完成。GPLv3 與插件連結的影響不能單憑 provided 或分開打包排除。
-依 FSF 對插件的說明，函式呼叫與共用資料結構可能構成結合程式；散布時應依實際組合評估 GPL 義務。
-本專案選用 MIT 並不授予任何 GPL 上游程式的重新授權權利。
-
-參考：https://www.gnu.org/licenses/gpl-faq.en.html#GPLPlugins
-
-## PowerNukkit
-
-- 上游：https://github.com/PowerNukkit/PowerNukkit
-- 授權：https://github.com/PowerNukkit/PowerNukkit/blob/master/LICENSE
-- 查得授權：GNU GPL version 3。
-- 使用方式：原 pom 的 `org.powernukkit:powernukkit:1.5.2.1-PN`，目前已移除。
-
-此查核核對官方倉庫 LICENSE，未對歷史 1.5.2.1-PN 的所有檔案做逐一來源追溯。
-
-## SQLite JDBC
-
-- 上游：https://github.com/xerial/sqlite-jdbc/tree/3.53.4.0
-- 使用版本：`org.xerial:sqlite-jdbc:3.53.4.0`，包含於插件 JAR。
-- 授權：Apache License 2.0；原 Zentus 程式碼適用 BSD-2-Clause，SQLite 核心為公有領域。
-- 授權與聲明：[LICENSE](licenses/sqlite-jdbc-LICENSE.txt)、[Zentus LICENSE](licenses/sqlite-jdbc-LICENSE.zentus.txt)、[NOTICE](licenses/sqlite-jdbc-NOTICE.txt)。
-
-上述文件亦放入 JAR 的 `META-INF/licenses/`。驅動依上游方式包含原生函式庫；未修改驅動程式碼。
+| 項目 | 授權 |
+| --- | --- |
+| [Nukkit](https://github.com/CloudburstMC/Nukkit)（使用其 [分支](https://github.com/zisunny104/Nukkit)） | GNU GPL 3.0 |
+| [Plan API](https://github.com/plan-player-analytics/Plan) | GNU LGPL 3.0 |

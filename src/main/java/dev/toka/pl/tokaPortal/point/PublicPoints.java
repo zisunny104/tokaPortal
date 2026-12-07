@@ -80,12 +80,12 @@ public final class PublicPoints implements AutoCloseable {
   return false;
  }
  /** 尚無 UUID 的 legacy 傳送點，依名稱分組。 */
- public synchronized java.util.List<dev.toka.pl.tokaPortal.provider.IDataProvider.LegacyGroup> legacyGroups(){
+ public synchronized java.util.List<dev.toka.pl.tokaPortal.provider.BaseDataProvider.LegacyGroup> legacyGroups(){
   Map<String,int[]> count=new TreeMap<>();Map<String,String> shown=new HashMap<>();
   for(JsonElement item:state.getAsJsonArray("points")){JsonObject row=item.getAsJsonObject();if(ownerOf(row)!=null)continue;
    String key=lower(creatorOf(row));count.computeIfAbsent(key,k->new int[1])[0]++;shown.putIfAbsent(key,creatorOf(row));}
-  java.util.List<dev.toka.pl.tokaPortal.provider.IDataProvider.LegacyGroup> groups=new ArrayList<>();
-  count.forEach((key,n)->groups.add(new dev.toka.pl.tokaPortal.provider.IDataProvider.LegacyGroup(shown.get(key),n[0],disputed(key,null))));
+  java.util.List<dev.toka.pl.tokaPortal.provider.BaseDataProvider.LegacyGroup> groups=new ArrayList<>();
+  count.forEach((key,n)->groups.add(new dev.toka.pl.tokaPortal.provider.BaseDataProvider.LegacyGroup(shown.get(key),n[0],disputed(key,null))));
   return groups;
  }
  /** 管理員指定：把該名稱（不分大小寫）的 legacy 傳送點全部交給玩家。 */
@@ -97,7 +97,7 @@ public final class PublicPoints implements AutoCloseable {
   return claimed;
  }
  /** 玩家登入：更新最後已知名稱，並取回同名的 legacy 傳送點（有爭議不處理）。 */
- public synchronized dev.toka.pl.tokaPortal.provider.IDataProvider.Joined onPlayerJoin(java.util.UUID id,String name){
+ public synchronized dev.toka.pl.tokaPortal.provider.BaseDataProvider.Joined onPlayerJoin(java.util.UUID id,String name){
   int renamed=0,claimed=0;boolean conflict=false;String key=lower(name);boolean contested=disputed(key,id);
   JsonObject next=state.deepCopy();
   for(JsonElement item:next.getAsJsonArray("points")){JsonObject row=item.getAsJsonObject();java.util.UUID owner=ownerOf(row);
@@ -105,7 +105,7 @@ public final class PublicPoints implements AutoCloseable {
    else if(owner==null&&lower(creatorOf(row)).equals(key)){
     if(contested)conflict=true;else{row.addProperty("owner",id.toString());row.addProperty("creator",name);claimed++;}}}
   if(renamed>0||claimed>0)save(next);
-  return new dev.toka.pl.tokaPortal.provider.IDataProvider.Joined(renamed,claimed,conflict);
+  return new dev.toka.pl.tokaPortal.provider.BaseDataProvider.Joined(renamed,claimed,conflict);
  }
  private void save(JsonObject next){try{persist(normalize(next));}catch(IOException e){throw new IllegalStateException("Public point save failed",e);}}
  public synchronized void close()throws IOException{store.close();}

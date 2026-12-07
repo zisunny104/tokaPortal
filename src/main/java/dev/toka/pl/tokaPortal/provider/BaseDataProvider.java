@@ -12,7 +12,14 @@ import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
 
-public class BaseDataProvider implements IDataProvider {
+/** The homes, kept in memory and written in the background. */
+public class BaseDataProvider {
+    /** 尚無 UUID 的 legacy 住家，依名稱分組。 */
+    public record LegacyGroup(String name, int homes, boolean disputed) {}
+
+    /** 玩家登入時改名與取回的數量。 */
+    public record Joined(int renamed, int claimed, boolean disputed) {}
+
     /** Main-thread only: publishes counts without exposing names, positions or mutable HomePoint objects. */
     public Map<UUID, Long> planOwnerCounts() {
         Map<UUID, Long> counts = new HashMap<>();
@@ -22,7 +29,6 @@ public class BaseDataProvider implements IDataProvider {
     public long planTotalCount() { return homes.size(); }
     private final HomeStorage storage;
     private final WriteQueue writer;
-    private final String name;
     private Map<Integer, HomePoint> homes = new LinkedHashMap<>();
     private ConfigSection document;
     /** 線上玩家名稱對 UUID；測試可替換。 */
@@ -34,10 +40,9 @@ public class BaseDataProvider implements IDataProvider {
 
     public void setOnlineLookup(Function<String, UUID> lookup) { this.online = lookup; }
 
-    public BaseDataProvider(HomeStorage storage, WriteQueue writer, String name) {
+    public BaseDataProvider(HomeStorage storage, WriteQueue writer) {
         this.storage = storage;
         this.writer = writer;
-        this.name = name;
         try { reload(); }
         catch (RuntimeException e) {
             try { storage.close(); } catch (IOException close) { e.addSuppressed(close); }
@@ -45,44 +50,27 @@ public class BaseDataProvider implements IDataProvider {
         }
     }
 
-    @Override
-    public int addHomePoint(String name, Object creator, Location loc) {
-        UUID owner;
-        String shown;
-        if (creator instanceof Player player) { owner = player.getUniqueId(); shown = player.getName(); }
-        else if (creator instanceof UUID uuid) { owner = uuid; shown = knownName(uuid); }
-        else if (creator instanceof String text) { owner = uuidOfName(text); shown = text; }
-        else return -1;
+    /** Adds a home owned by the player; the name must be free. */
+    public void addHomePoint(String name, Player owner, Location at) {
         if (getHomePoint(name) != null) throw new IllegalArgumentException("Duplicate home name.");
-        int id = homes.keySet().stream().mapToInt(Integer::intValue).max().orElse(-1) + 1;
-        Map<Integer, HomePoint> candidate = new LinkedHashMap<>(homes);
-        candidate.put(id, new HomePoint(id, name, "home", owner, shown, loc));
-        persist(candidate);
-        homes = candidate;
-        return id;
+        int id = homes.isEmpty() ? 0 : Collections.max(homes.keySet()) + 1;
+        Map<Integer, HomePoint> next = new LinkedHashMap<>(homes);
+        next.put(id, new HomePoint(id, name, "home", owner.getUniqueId(), owner.getName(), at));
+        commit(next);
     }
 
-    /** 名稱對 UUID：線上玩家，否則已知擁有者的最後名稱（只有一人時）；查不到為 null（legacy）。 */
-    private UUID uuidOfName(String name) {
-        UUID id = online.apply(name);
-        if (id != null) return id;
-        Set<UUID> owners = new HashSet<>();
-        for (HomePoint home : homes.values()) {
-            if (home.getOwner() != null && home.getOwnerName().equalsIgnoreCase(name)) owners.add(home.getOwner());
-        }
-        return owners.size() == 1 ? owners.iterator().next() : null;
+    public HomePoint getHomePoint(String name) {
+        for (HomePoint home : homes.values()) if (home.getName().equals(name)) return home;
+        return null;
     }
 
-    private String knownName(UUID id) {
-        for (HomePoint home : homes.values()) if (id.equals(home.getOwner())) return home.getOwnerName();
-        return id.toString();
+    private void commit(Map<Integer, HomePoint> next) {
+        persist(next);
+        homes = next;
     }
 
-    @Override public HomePoint getHomePoint(int id) { return homes.get(id); }
-    @Override public HomePoint getHomePoint(String name) {
-        return homes.values().stream().filter(home -> home.getName().equals(name)).findFirst().orElse(null);
-    }
-    @Override public HomePoint[] getHomePointsByCreator(Object creator) {
+    /** Player／UUID 以 UUID 比對；字串是名稱，線上玩家用其 UUID，否則比對最後已知名稱與 legacy 住家。 */
+    public HomePoint[] getHomePointsByCreator(Object creator) {
         if (creator instanceof Player player) creator = player.getUniqueId();
         if (creator instanceof UUID uuid) return getHomePointsByOwner(uuid);
         if (!(creator instanceof String name)) return new HomePoint[0];
@@ -92,11 +80,11 @@ public class BaseDataProvider implements IDataProvider {
                 ? home.getOwner().equals(id) : home.isCreator(name)).toArray(HomePoint[]::new);
     }
 
-    @Override public HomePoint[] getHomePointsByOwner(UUID owner) {
+    public HomePoint[] getHomePointsByOwner(UUID owner) {
         return homes.values().stream().filter(home -> owner != null && owner.equals(home.getOwner())).toArray(HomePoint[]::new);
     }
 
-    @Override public List<LegacyGroup> legacyGroups() {
+    public List<LegacyGroup> legacyGroups() {
         Map<String, int[]> count = new TreeMap<>();
         Map<String, String> shown = new HashMap<>();
         for (HomePoint home : homes.values()) {
@@ -118,7 +106,7 @@ public class BaseDataProvider implements IDataProvider {
                 && !home.getOwner().equals(candidate) && lower(home.getOwnerName()).equals(lowerName));
     }
 
-    @Override public int claimLegacy(String name, UUID owner, String ownerName) {
+    public int claimLegacy(String name, UUID owner, String ownerName) {
         int claimed = 0;
         for (HomePoint home : homes.values()) {
             if (home.isLegacy() && lower(home.getOwnerName()).equals(lower(name))) { home.claim(owner, ownerName); claimed++; }
@@ -127,7 +115,7 @@ public class BaseDataProvider implements IDataProvider {
         return claimed;
     }
 
-    @Override public Joined onPlayerJoin(UUID id, String name) {
+    public Joined onPlayerJoin(UUID id, String name) {
         int renamed = 0, claimed = 0;
         boolean disputed = false;
         String key = lower(name);
@@ -144,15 +132,11 @@ public class BaseDataProvider implements IDataProvider {
         return new Joined(renamed, claimed, disputed);
     }
 
-    @Override public boolean delHomePoint(Object value) {
-        if (value instanceof HomePoint home) value = home.getId();
-        if (!(value instanceof Integer id)) throw new IllegalArgumentException("A home or a home id is required.");
-        if (!homes.containsKey(id)) return false;
-        Map<Integer, HomePoint> candidate = new LinkedHashMap<>(homes);
-        candidate.remove(id);
-        persist(candidate);
-        homes = candidate;
-        return true;
+    public void delHomePoint(HomePoint home) {
+        if (!homes.containsKey(home.getId())) return;
+        Map<Integer, HomePoint> next = new LinkedHashMap<>(homes);
+        next.remove(home.getId());
+        commit(next);
     }
 
     private void persist(Map<Integer, HomePoint> candidate) {
@@ -166,32 +150,26 @@ public class BaseDataProvider implements IDataProvider {
         document = next;
     }
 
-    @Override public IDataProvider reload() { return reload(false); }
-    @Override public IDataProvider reload(boolean save) {
-        if (save) save();
+    /** Reads the homes from storage again. */
+    public void reload() {
         try {
             ConfigSection loaded = storage.load();
             Map<Integer, HomePoint> next = new LinkedHashMap<>();
             for (Object item : loaded.getList("homes")) {
-                ConfigSection home = new ConfigSection(HomeStorage.toMap((Map<?, ?>) item));
                 int id = next.size();
-                next.put(id, new HomePoint(id, home));
+                next.put(id, new HomePoint(id, new ConfigSection(HomeStorage.toMap((Map<?, ?>) item))));
             }
             homes = next;
             document = loaded;
-            return this;
         } catch (IOException e) { throw new IllegalStateException("Home data could not be loaded.", e); }
     }
-    @Override public IDataProvider save() { persist(homes); return this; }
-    @Override public IDataProvider close() { return close(true); }
-    @Override public IDataProvider close(boolean save) {
-        try { if (save) save(); }
+
+    public void close(boolean save) {
+        try { if (save) persist(homes); }
         finally {
             writer.drain(10_000);
             try { storage.close(); }
             catch (IOException e) { throw new IllegalStateException("Home data could not be closed.", e); }
         }
-        return this;
     }
-    @Override public String getName() { return name; }
 }

@@ -53,7 +53,7 @@ class BaseDataProviderTest {
         dev.toka.pl.tokaPortal.utils.Utils.setLevelLookup(name -> null);
         writer = new WriteQueue((key, error) -> fail(key, error));
         online = new HashMap<>();
-        provider = new BaseDataProvider(storage, writer, "test");
+        provider = new BaseDataProvider(storage, writer);
         provider.setOnlineLookup(name -> online.get(name));
     }
 

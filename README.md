@@ -2,10 +2,33 @@
 
 玩家互傳、公共傳送點、來回傳送、隨機傳送與住家管理。
 
+## 快速教學
+
+### 第一次安裝（管理員）
+
+1. 把插件 jar 放進 `plugins` 資料夾，重新啟動伺服器。
+2. 站在重生處輸入 `/portal point set spawn`，玩家就能用 `/spawn` 回來。
+3. 站到其他地點輸入 `/portal point set <名稱>`，建立公共傳送點。商店類地點用 `/portal point set <名稱> shopbox`。
+4. 要開放隨機傳送，在 `config.yml` 的 `wild.worlds` 填入世界資料夾名稱，再輸入 `/portal reload`。
+
+### 玩家上手
+
+1. 輸入 `/portal` 開啟選單，點選要去的地方。
+2. 找朋友：輸入 `/tpa <玩家代號>`，對方輸入 `/tpaccept` 同意。
+3. 回到剛才的位置：`/back`；再往回走：`/next`。
+4. 到野外：在開放的世界輸入 `/wild`。
+5. 不想被打擾：`/dnd on`，結束時 `/dnd off`。
+
+### 住家（管理員）
+
+1. 安裝 tokaRegions，站在允許設定住家的區域。
+2. 輸入 `/home set <名稱>`。
+3. 用 `/tph <名稱>` 回家；`/home edit` 可編輯或刪除。
+
 ## 主要功能
 
-- **傳送選單**：輸入 `/portal` 開啟選單，可選傳送點、SHOPBOX、線上玩家；領地由 tokaLand 軟依賴 API 提供。tokaLand/API 未就緒時領地傳送停用。
-- **玩家互傳**：提出傳送請求，對方在 60 秒內同意即可傳送。管理員可直接傳送。
+- **傳送選單**：輸入 `/portal` 開啟選單，可選傳送點、SHOPBOX、線上玩家；領地清單由 tokaLand 提供，未就緒時領地傳送停用。
+- **玩家互傳**：提出傳送請求，對方在倒數結束前同意即可傳送。管理員可直接傳送。
 - **公共傳送點**：管理員在現在的位置建立，全體玩家都能從選單或指令前往。
 - **來回傳送**：每次傳送都會記錄，可用 `/back`、`/next` 在前後位置之間移動。
 - **隨機傳送**：`/wild` 在指定世界內隨機找安全落點，有冷卻時間。
@@ -69,27 +92,27 @@
 
 ## 設定 config.yml
 
-變更後需重新啟動。
+變更後執行 `/portal reload` 或重新啟動。預設值與可填範圍寫在檔案的註解裡。
 
-| key | 預設 | 說明 |
-| --- | --- | --- |
-| `language` | `zh-TW` | 訊息語言 |
-| `reserved-names` | help、list、set、del、edit | 不可當作住家或傳送點名稱的字 |
-| `wild.worlds` | `[resource]` | 可使用 `/wild` 的世界；清單留空則所有世界都不能用 |
-| `wild.cooldown-seconds` | `40` | `/wild` 冷卻秒數（1–86400） |
-| `wild.radius` | `375` | 以目前位置為中心的隨機範圍（格） |
-| `wild.attempts` | `16` | 找不到安全落點時的重試次數 |
-| `wild.show-cooldown` | `true` | 冷卻中以血條顯示進度，需安裝 tokaDisplay |
-| `wild.bar-color` | `cooldown` | 冷卻血條顏色 |
-| `tpa.request.seconds` | `20` | 請求等待秒數，限 15–30 |
-| `tpa.request.window` | `false` | 是否另外彈出同意視窗 |
-| `tpa.force.delay-seconds` | `10` | 強制傳送的倒數秒數，限 3–60 |
-| `tpa.silent.invisible-seconds` | `30` | 靜默傳送抵達後隱身秒數，限 1–600 |
-| `dnd.max-minutes` | `30` | 一般玩家每次勿擾最長分鐘數 |
-| `help-lines-per-page` | `8` | `/portal help` 每頁行數 |
-| `window-items-per-page` | `10` | 選單清單每頁項目數（玩家可自行調整，範圍 3–30） |
-| `window-search-threshold` | `8` | 項目超過此數才顯示搜尋／排序按鈕 |
-| `window-icons` | `true` | 選單按鈕是否顯示圖示（使用遊戲內建圖示） |
+| key | 說明 |
+| --- | --- |
+| `language` | 訊息語言 |
+| `reserved-names` | 不可當作住家或傳送點名稱的字 |
+| `wild.worlds` | 可使用 `/wild` 的世界；清單留空則所有世界都不能用 |
+| `wild.cooldown-seconds` | `/wild` 冷卻秒數（1–86400） |
+| `wild.radius` | 以目前位置為中心的隨機範圍（格） |
+| `wild.attempts` | 找不到安全落點時的重試次數 |
+| `wild.show-cooldown` | 冷卻中以血條顯示進度，需安裝 tokaDisplay |
+| `wild.bar-color` | 冷卻血條顏色 |
+| `tpa.request.seconds` | 請求等待秒數，限 15–30 |
+| `tpa.request.window` | 是否另外彈出同意視窗 |
+| `tpa.force.delay-seconds` | 強制傳送的倒數秒數，限 3–60 |
+| `tpa.silent.invisible-seconds` | 靜默傳送抵達後隱身秒數，限 1–600 |
+| `dnd.max-minutes` | 一般玩家每次勿擾最長分鐘數 |
+| `help-lines-per-page` | `/portal help` 每頁行數 |
+| `window-items-per-page` | 選單清單每頁項目數（玩家可自行調整，範圍 3–30） |
+| `window-search-threshold` | 項目超過此數才顯示搜尋／排序按鈕 |
+| `window-icons` | 選單按鈕是否顯示圖示（使用遊戲內建圖示） |
 
 ## 串接
 
@@ -108,22 +131,43 @@
 - **領地清單只顯示部分資料？** tokaLand 只列出已確認為本人 UUID 擁有的領地；未完成身分對照的資料等待玩家登入後由 tokaProfiles 取回。
 - **沒有 tokaRegions 能用嗎？** 可以，傳送選單、`/tpa`、傳送點、`/back`、`/wild` 都不受影響。
 
-### Plan 選用整合
+### Plan 整合
 
-預設自動接入 Plan，提供 UUID 玩家住家數、全服住家總數及公開傳送點數。可用 `plan.fields` 選擇欄位或全部關閉，不輸出座標、世界、住家名稱、建立者名稱或 legacy 身分對照。Plan 網頁閱覽權限由 Plan 管理。
+提供玩家住家數、全服住家總數與公開傳送點數，不含座標、世界、住家名稱或建立者。每 `plan.refresh-seconds` 秒更新（預設 30，範圍 5–3600）。尚未對應 UUID 的住家只計入全服總數。Plan 缺少或停用不影響傳送功能。
 
-主執行緒依 `plan.refresh-seconds`（預設30，範圍5–3600秒）發布不可變數量快照；Plan 背景 Provider 僅讀該快照，不讀玩家、世界、儲存資料或執行傳送。UUID 玩家數不包含尚未完成身分轉換的 legacy 住家，全服總數仍包含。快照可能落後一個更新週期，Plan 本身另有收集週期。
+模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。
 
-官方 `plan-api:5.7-R0.2` 僅作 provided 編譯依賴。缺少 Plan、能力不足或停用不影響傳送功能。支援 Plan 啟用/停用及 `Main.reload()`，欄位/訊息走 tokaI18n 的 `plan` 語系區塊。Plan 模式與欄位可用下列管理指令即時套用；其餘設定仍依原有重新載入流程。
+管理指令：`/portal plan status`、`/portal plan mode <auto|enable|disable>`、`/portal plan fields <all|none|欄位...>`，變更即時套用並寫回設定。API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`，null 表示沿用。
 
-Plan 以欄位文字作識別，修改語系標籤或停用欄位不會自動清除 Plan 已保存資料，請在 Plan 管理歷史資料。
+停用欄位或修改欄位文字不會刪除 Plan 已保存的資料；資料保留與閱覽權限由 Plan 管理。
 
+## 依賴
 
+### 必要
 
-### Plan 模式與管理指令
+| 項目 | 用途 |
+| --- | --- |
+| Nukkit | 伺服器核心 |
 
-預設 `plan.mode: auto`、`plan.fields: all`。`auto` 偵測到可用 Plan 就啟用；`enable` 未就緒時提示；`disable` 一定不發布。all 僅包含本插件核准的摘要欄位，沒有憑證、Discord ID 或私人座標。
+### 選用
 
-管理員可用 `/portal plan status`、`/portal plan mode <auto|enable|disable>`、`/portal plan fields <all|none|欄位...>`；變更保存設定且即時套用，保留其他設定及註解。舊 `plan.enabled`／逐項布林仍相容，明確設定的新 mode／fields 優先。
+| 項目 | 用途 |
+| --- | --- |
+| tokaDiscordLink | 傳送紀錄送到 Discord |
+| tokaDisplay | 頂端倒數條、冷卻血條 |
+| tokaEconomy | 舊資料的名稱對應玩家 |
+| tokaLand | 領地傳送 |
+| tokaProfiles | 城市通、舊資料的名稱對應玩家 |
+| tokaRegions | 區域傳送、住家 |
+| Plan | 統計展示 |
 
-API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`；null 表示該項沿用。
+jar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。
+
+Java 版本見 `pom.xml`。建置：`build.ps1`。
+
+## 授權與致謝
+
+以 [GNU General Public License v3.0](LICENSE) 授權。Copyright © zisunny104 與貢獻者。
+
+- 感謝 [Ethan940114](https://github.com/Ethan940114) 早期參與住家功能與資料儲存的開發。
+- 第三方軟體的授權與來源見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

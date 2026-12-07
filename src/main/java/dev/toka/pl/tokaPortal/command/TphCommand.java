@@ -1,31 +1,25 @@
 package dev.toka.pl.tokaPortal.command;
 
-import dev.toka.pl.tokaPortal.Main;
 import cn.nukkit.Player;
 import cn.nukkit.command.Command;
 import cn.nukkit.command.CommandSender;
-import cn.nukkit.command.data.CommandParameter;
 import cn.nukkit.command.data.CommandDataVersions;
 import cn.nukkit.command.data.CommandParamType;
-import dev.toka.pl.tokaPortal.integration.Services;
+import cn.nukkit.command.data.CommandParameter;
+import dev.toka.pl.tokaPortal.Main;
 import dev.toka.pl.tokaPortal.form.home.HomeWindows;
-import dev.toka.pl.tokaPortal.point.HomePoint;
-import dev.toka.pl.tokaPortal.provider.IDataProvider;
-import dev.toka.pl.tokaPortal.integration.Services.PlayerInfo;
+import dev.toka.pl.tokaPortal.integration.Services;
+import dev.toka.pl.tokaPortal.utils.Portal;
 
-import static dev.toka.pl.tokaPortal.Main.getProvider;
-import static dev.toka.pl.tokaPortal.utils.Portal.toPoint;
 import static dev.toka.pl.tokaPortal.integration.Services.getPlayerInfo;
 
+/** /tph: teleport to a home by name, or open the list of homes. */
 public class TphCommand extends Command {
-
     public TphCommand() {
         super("tph", Main.text("cmd.tph.desc"));
-        this.setUsage(Main.text("cmd.tph.usage"));
-        this.commandParameters.clear();
-        this.commandParameters.put("def", new CommandParameter[]{
-                new CommandParameter(Main.text("param.homeName"), true)
-        });
+        setUsage(Main.text("cmd.tph.usage"));
+        commandParameters.clear();
+        commandParameters.put("def", new CommandParameter[]{CommandParameter.newType(Main.text("param.homeName"), true, CommandParamType.STRING)});
     }
 
     @Override
@@ -43,32 +37,31 @@ public class TphCommand extends Command {
 
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
-        if (args.length > 0 && args[0].equalsIgnoreCase("help") && getProvider().getHomePoint(args[0]) == null) { Main.help(sender, "tph"); return true; }
-        if (!dev.toka.pl.tokaPortal.integration.Services.require(sender, dev.toka.pl.tokaPortal.integration.Services.Feature.PLAYERS, dev.toka.pl.tokaPortal.integration.Services.Feature.REGIONS)) return false;
-        if (!(sender instanceof Player)) {
+        // a home that is really called "help" still wins over the help text
+        if (args.length > 0 && args[0].equalsIgnoreCase("help") && Main.getProvider().getHomePoint(args[0]) == null) {
+            Main.help(sender, "tph");
+            return true;
+        }
+        if (!Services.require(sender, Services.Feature.PLAYERS, Services.Feature.REGIONS)) return false;
+        if (!(sender instanceof Player player)) {
             sender.sendMessage(Main.text("err.playerOnly"));
             return false;
         }
-        Player player = (Player) sender;
-        PlayerInfo pli = getPlayerInfo(player);
-        IDataProvider provider = getProvider();
-        if (player.isOp() || pli.isTopQuanXian()) {
-            if (args.length > 0) {
-                String name = args[0];
-                HomePoint home = provider.getHomePoint(name);
-                if (home != null) {
-                    toPoint(home, player);
-
-                    return true;
-                }
-                pli.sendText(Main.text("err.home.notFound", name));
-            } else {
-                HomeWindows.sendList(player);
-            }
-        } else {
+        var info = getPlayerInfo(player);
+        if (!player.isOp() && !info.isTopQuanXian()) {
             player.sendMessage(Main.text("err.homeAdminOnly"));
             return false;
         }
-        return false;
+        if (args.length == 0) {
+            HomeWindows.sendList(player);
+            return false;
+        }
+        var home = Main.getProvider().getHomePoint(args[0]);
+        if (home == null) {
+            info.sendText(Main.text("err.home.notFound", args[0]));
+            return false;
+        }
+        Portal.toPoint(home, player);
+        return true;
     }
 }

@@ -13,7 +13,7 @@ import dev.toka.pl.tokaPortal.integration.Services.PlayerInfo;
 import dev.toka.pl.tokaPortal.point.teleportPoint;
 import dev.toka.pl.tokaPortal.integration.Services.Region;
 
-import java.util.ArrayList;
+import java.util.Set;
 import dev.toka.pl.tokaPortal.integration.Services;
 import dev.toka.pl.tokaPortal.integration.LandIntegration;
 import static dev.toka.pl.tokaPortal.integration.Services.Feature.*;
@@ -27,15 +27,8 @@ import static dev.toka.pl.tokaPortal.integration.Services.Region.getRegion;
 import static dev.toka.pl.tokaPortal.integration.Services.callEvent;
 
 public class Portal implements Listener {
-    public static final ArrayList<String> canAddHomeRegionList = new ArrayList<>();
-
-    static {//可以新增住家的區域(Region)列表
-        canAddHomeRegionList.add("v1");
-        canAddHomeRegionList.add("v2");
-        canAddHomeRegionList.add("v3");
-        canAddHomeRegionList.add("v4");
-        canAddHomeRegionList.add("HePingZhiDi");
-    }
+    /** 可以新增住家的區域(Region) */
+    private static final Set<String> HOME_REGIONS = Set.of("v1", "v2", "v3", "v4", "HePingZhiDi");
 
     public static void toPoint(String pointName, Player player) {
 
@@ -53,20 +46,15 @@ public class Portal implements Listener {
         portal(player, point.getLocation(), point.getInfo());
     }
 
+    /** Teleports the player to a home of their own. */
     public static void toPoint(HomePoint home, Player player) {
-        if (player == null) {
+        if (player == null || !canUseHome(player)) return;
+        if (home != null && home.isCreator(player)) {
+            portal(player, home.getLocation(), home.getName());
             return;
         }
-        if (!canUseHome(player)) return;
-        if (home == null) {
-            player.sendTitle(Main.text("ui.title.unknownHome"), Main.text("ui.title.cannotTeleport"));
-            return;
-        }
-        if (!home.isCreator(player)) {
-            player.sendTitle(Main.text("ui.title.invalidHome"), Main.text("ui.title.cannotTeleport"));
-            return;
-        }
-        portal(player, home.getLocation(), home.getName());
+        String why = home == null ? "ui.title.unknownHome" : "ui.title.invalidHome";
+        player.sendTitle(Main.text(why), Main.text("ui.title.cannotTeleport"));
     }
 
     public static void toRegion(String regionName, Player player) {
@@ -152,63 +140,52 @@ public class Portal implements Listener {
     public static void setHome(Player player, String name) {
         if (!canUseHome(player)) return;
         PlayerInfo pli = getPlayerInfo(player);
-        if (name == null || name.isBlank()) {
-            pli.sendText(Main.text("err.home.nameEmpty"));
+        String problem = homeProblem(pli, name);
+        if (problem != null) {
+            pli.sendText(problem);
             return;
         }
-        if (!isValidName(name)) {
-            pli.sendText(Main.text("err.home.nameInvalid"));
+        try { getProvider().addHomePoint(name, player, player.getLocation()); }
+        catch (RuntimeException e) {
+            Main.getInstance().getLogger().error(Main.text("log.homes.saveFailed"), e);
+            pli.sendText(Main.text("err.home.saveFailed"));
             return;
         }
-        if (isReservedName(name)) {
-            pli.sendText(Main.text("err.home.reservedName", name.strip()));
-            return;
-        }
-        if (getProvider().getHomePoint(name) != null) {
-            pli.sendText(Main.text("err.home.exists"));
-            return;
-        }
-        if (pli.getRegion() != null) {
-            if (canAddHomeRegionList.contains(pli.getRegion().getName())) {
-                try { getProvider().addHomePoint(name, player, player.getLocation()); }
-                catch (RuntimeException e) {
-                    Main.getInstance().getLogger().error(Main.text("log.homes.saveFailed"), e);
-                    pli.sendText(Main.text("err.home.saveFailed"));
-                    return;
-                }
-                pli.sendText(Main.text("msg.home.set", name));
-                player.sendCommandData();
-                return;
-            }
-        }
-        pli.sendText(Main.text("err.home.regionDenied"));
+        pli.sendText(Main.text("msg.home.set", name));
+        player.sendCommandData();
+    }
+
+    /** Why a home of this name cannot be set here, or null when it can. */
+    private static String homeProblem(PlayerInfo pli, String name) {
+        if (name == null || name.isBlank()) return Main.text("err.home.nameEmpty");
+        if (!isValidName(name)) return Main.text("err.home.nameInvalid");
+        if (isReservedName(name)) return Main.text("err.home.reservedName", name.strip());
+        if (getProvider().getHomePoint(name) != null) return Main.text("err.home.exists");
+        var region = pli.getRegion();
+        return region != null && HOME_REGIONS.contains(region.getName()) ? null : Main.text("err.home.regionDenied");
     }
 
     public static void delHome(Player player, String name) {
-        PlayerInfo pli = getPlayerInfo(player);
-        HomePoint point = getProvider().getHomePoint(name);
-        if (point == null) {
-            pli.sendText(Main.text("err.home.delNotFound"));
-            return;
-        }
-        delHome(player, point);
+        HomePoint home = getProvider().getHomePoint(name);
+        if (home == null) getPlayerInfo(player).sendText(Main.text("err.home.delNotFound"));
+        else delHome(player, home);
     }
 
     public static void delHome(Player player, HomePoint home) {
         if (!canUseHome(player)) return;
         PlayerInfo pli = getPlayerInfo(player);
-        if (home != null && home.isCreator(player)) {
-            try { getProvider().delHomePoint(home); }
-            catch (RuntimeException e) {
-                Main.getInstance().getLogger().error(Main.text("log.homes.deleteFailed"), e);
-                pli.sendText(Main.text("err.home.deleteFailed"));
-                return;
-            }
-            pli.sendText(Main.text("msg.home.deleted"));
-            player.sendCommandData();
+        if (home == null || !home.isCreator(player)) {
+            pli.sendText(Main.text("err.home.unknown"));
             return;
         }
-        pli.sendText(Main.text("err.home.unknown"));
+        try { getProvider().delHomePoint(home); }
+        catch (RuntimeException e) {
+            Main.getInstance().getLogger().error(Main.text("log.homes.deleteFailed"), e);
+            pli.sendText(Main.text("err.home.deleteFailed"));
+            return;
+        }
+        pli.sendText(Main.text("msg.home.deleted"));
+        player.sendCommandData();
     }
 
     private static boolean canUseHome(Player player) {

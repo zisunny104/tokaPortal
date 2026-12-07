@@ -18,9 +18,10 @@ public class Utils {
         levels = lookup;
     }
 
-    public static Location parseLocation(ConfigSection data) {
-        return new Location(data.getDouble("x"), data.getDouble("y"), data.getDouble("z"),
-                data.getDouble("yaw"), data.getDouble("pitch"), levels.apply(data.getString("level")));
+    /** A saved position; the level is null when that world is not loaded. */
+    public static Location parseLocation(ConfigSection saved) {
+        Level level = levels.apply(saved.getString("level"));
+        double x = saved.getDouble("x"), y = saved.getDouble("y"), z = saved.getDouble("z");
+        return new Location(x, y, z, saved.getDouble("yaw"), saved.getDouble("pitch"), level);
     }
-
 }

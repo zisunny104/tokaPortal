@@ -2,13 +2,10 @@ package dev.toka.pl.tokaPortal;
 
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
-import cn.nukkit.event.player.PlayerFormRespondedEvent;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.command.CommandSender;
 import dev.toka.i18n.Messages;
 import dev.toka.pl.tokaPortal.command.*;
-import dev.toka.pl.tokaPortal.form.BaseForm;
-import dev.toka.pl.tokaPortal.provider.IDataProvider;
 import dev.toka.pl.tokaPortal.provider.BaseDataProvider;
 import dev.toka.pl.tokaPortal.provider.storage.StorageManager;
 import dev.toka.pl.tokaPortal.utils.Portal;
@@ -18,7 +15,7 @@ import dev.toka.pl.tokaPortal.plan.*;
 public class Main extends PluginBase implements Listener {
 
     private static Main instance;
-    private static IDataProvider provider;
+    private static BaseDataProvider provider;
     private Messages messages;
     private PlanSettings planSettings;
     private AutoCloseable plan;
@@ -63,9 +60,8 @@ public class Main extends PluginBase implements Listener {
         for (String line : lines("help." + command, helpArguments(command))) sender.sendMessage(line);
     }
 
-    public static IDataProvider getProvider() {
-        return provider;
-    }
+    /** The homes; null until loaded. */
+    public static BaseDataProvider getProvider() { return provider; }
 
     @Override
     public void onEnable() {
@@ -193,7 +189,7 @@ public class Main extends PluginBase implements Listener {
         String format = getConfig().getNested("storage.backend", "sqlite");
         try {
             var storage = StorageManager.openConfigured(getDataFolder().toPath(), getConfig().getAll(), messages);
-            provider = new BaseDataProvider(storage, writer, format);
+            provider = new BaseDataProvider(storage, writer);
             var backend=dev.toka.storage.Backend.valueOf(format.toUpperCase(java.util.Locale.ROOT));
             publicPoints=new dev.toka.pl.tokaPortal.point.PublicPoints(getDataFolder().toPath().resolve("storage").resolve(format).resolve("public-points"),backend,writer);
             getLogger().info(text("log.points.loaded", publicPoints.points().size()));
@@ -209,9 +205,9 @@ public class Main extends PluginBase implements Listener {
 
     private void publishPlanSnapshot() {
         if (planSettings == null || !planSettings.enabled()) { planSnapshot = null; return; }
-        if (provider instanceof BaseDataProvider base && publicPoints != null) {
-            planSnapshot = new PlanSnapshot(planSettings.homes() ? base.planOwnerCounts() : java.util.Map.of(),
-                    planSettings.homes() ? base.planTotalCount() : 0, planSettings.publicPoints() ? publicPoints.planCount() : 0);
+        if (provider != null && publicPoints != null) {
+            planSnapshot = new PlanSnapshot(planSettings.homes() ? provider.planOwnerCounts() : java.util.Map.of(),
+                    planSettings.homes() ? provider.planTotalCount() : 0, planSettings.publicPoints() ? publicPoints.planCount() : 0);
         }
     }
     private void closePlan() {
@@ -253,19 +249,6 @@ public class Main extends PluginBase implements Listener {
         if (points.claimed() > 0) getLogger().info(text("log.points.claimed", player.getName(), points.claimed()));
         if (points.disputed()) getLogger().warning(text("log.points.joinDispute", player.getName()));
     }
-
-    @EventHandler
-    public void onPlayerFormResponded(PlayerFormRespondedEvent event) {
-        if (event.getWindow() instanceof BaseForm) {
-            BaseForm form = (BaseForm) event.getWindow();
-            if (event.getResponse() != null) {
-                form.onFormResponse(event);
-            } else {
-                form.onFormClose(event);
-            }
-        }
-    }
-
 
     public String planStatusJson(){return planControl.statusJson();}
     public boolean configurePlan(String mode,String[] fields){return planControl.configure(mode,fields);}

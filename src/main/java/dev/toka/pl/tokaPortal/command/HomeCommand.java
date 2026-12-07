@@ -1,25 +1,25 @@
 package dev.toka.pl.tokaPortal.command;
 
-import dev.toka.pl.tokaPortal.Main;
 import cn.nukkit.Player;
 import cn.nukkit.command.Command;
 import cn.nukkit.command.CommandSender;
 import cn.nukkit.command.data.CommandDataVersions;
-import cn.nukkit.command.data.CommandParameter;
 import cn.nukkit.command.data.CommandParamType;
-import dev.toka.pl.tokaPortal.integration.Services;
+import cn.nukkit.command.data.CommandParameter;
+import dev.toka.pl.tokaPortal.Main;
 import dev.toka.pl.tokaPortal.form.home.HomeWindows;
-import dev.toka.pl.tokaPortal.form.home.HomeSetForm;
-import dev.toka.pl.tokaPortal.integration.Services.PlayerInfo;
+import dev.toka.pl.tokaPortal.integration.Services;
+import dev.toka.pl.tokaPortal.utils.Portal;
 
-import static dev.toka.pl.tokaPortal.utils.Portal.setHome;
+import java.util.Locale;
+
 import static dev.toka.pl.tokaPortal.integration.Services.getPlayerInfo;
 
+/** /home: list, set, edit and delete homes. */
 public class HomeCommand extends Command {
-
     public HomeCommand() {
         super("home", Main.text("cmd.home.desc"));
-        this.setUsage(Main.text("cmd.home.usage"));
+        setUsage(Main.text("cmd.home.usage"));
         commandParameters.clear();
     }
 
@@ -44,46 +44,33 @@ public class HomeCommand extends Command {
 
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
-        if (args.length > 0 && args[0].equalsIgnoreCase("help")) { Main.help(sender, "home"); return true; }
-        if (!dev.toka.pl.tokaPortal.integration.Services.require(sender, dev.toka.pl.tokaPortal.integration.Services.Feature.PLAYERS, dev.toka.pl.tokaPortal.integration.Services.Feature.REGIONS)) return false;
-        if (sender instanceof Player) {
-            Player player = (Player) sender;
-            PlayerInfo pli = getPlayerInfo(player);
-            if (player.isOp() || pli.isTopQuanXian()) {
-                if (args.length > 0) {
-                    switch (args[0].toLowerCase()) {
-                        case "set":
-                            if (args.length == 2) {
-                                setHome(player, args[1]);
-                            } else {
-                                player.showFormWindow(new HomeSetForm(player));
-                            }
-                            break;
-                        case "del":
-                            if (args.length == 2) {
-                                HomeWindows.sendDelete(player, args[1]);
-                            } else {
-                                HomeWindows.sendEditList(player);
-                            }
-                            break;
-                        case "edit":
-                            HomeWindows.sendEditList(player);
-                            break;
-                        case "list":
-                        default:
-                            HomeWindows.sendList(player);
-                    }
-                } else {
-                    HomeWindows.sendList(player);
-                }
-                return true;
-            } else {
-                player.sendMessage(Main.text("err.homeAdminOnly"));
-                return false;
-            }
-        } else {
+        String action = args.length == 0 ? "list" : args[0].toLowerCase(Locale.ROOT);
+        if (action.equals("help")) {
+            Main.help(sender, "home");
+            return true;
+        }
+        if (!Services.require(sender, Services.Feature.PLAYERS, Services.Feature.REGIONS)) return false;
+        if (!(sender instanceof Player player)) {
             sender.sendMessage(Main.text("err.playerOnly"));
             return false;
         }
+        if (!player.isOp() && !getPlayerInfo(player).isTopQuanXian()) {
+            player.sendMessage(Main.text("err.homeAdminOnly"));
+            return false;
+        }
+        String name = args.length == 2 ? args[1] : null;
+        switch (action) {
+            case "set" -> {
+                if (name == null) HomeWindows.sendSet(player);
+                else Portal.setHome(player, name);
+            }
+            case "del" -> {
+                if (name == null) HomeWindows.sendEditList(player);
+                else HomeWindows.sendDelete(player, name);
+            }
+            case "edit" -> HomeWindows.sendEditList(player);
+            default -> HomeWindows.sendList(player);
+        }
+        return true;
     }
 }

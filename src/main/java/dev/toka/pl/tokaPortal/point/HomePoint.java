@@ -12,41 +12,33 @@ import java.util.UUID;
  * 舊資料只有 creator（玩家名稱）：owner 為 null 的是 legacy 住家，待同名玩家登入取回。
  * 寫出時 creator 一律照寫為最後已知名稱，舊版 jar 仍讀得懂。
  */
-public class HomePoint implements BasePoint {
+public class HomePoint {
     private final int id;
+    private final Location location;
     private final String name, type, level;
-    private final Location loc;
     private UUID owner;
     private String ownerName;
     private ConfigSection original = new ConfigSection();
 
-    /** 只有名稱的 legacy 住家（舊 API）。 */
-    public HomePoint(int id, String name, String type, String creator, Location loc) {
-        this(id, name, type, null, creator, loc);
+    /** 新建的住家。 */
+    public HomePoint(int id, String name, String type, UUID owner, String ownerName, Location location) {
+        this.id = id; this.name = name; this.type = type;
+        this.owner = owner; this.ownerName = ownerName;
+        this.location = location; this.level = location.getLevel().getName();
     }
 
-    public HomePoint(int id, String name, String type, UUID owner, String ownerName, Location loc) {
+    /** 從存檔讀回；原始內容保留，寫出時未知欄位不遺失。 */
+    public HomePoint(int id, ConfigSection stored) {
+        ConfigSection position = stored.getSection("loc");
+        String shown = stored.getString("ownerName", "");
         this.id = id;
-        this.name = name;
-        this.type = type;
-        this.owner = owner;
-        this.ownerName = ownerName;
-        this.level = loc.getLevel().getName();
-        this.loc = loc;
-    }
-
-    public HomePoint(int id, ConfigSection data) {
-        this.original = new ConfigSection(data);
-        this.id = id;
-
-        this.name = data.getString("name");
-        this.type = data.getString("type");
-        this.owner = parseUuid(data.getString("owner", ""));
-        String shown = data.getString("ownerName", "");
-        this.ownerName = shown.isBlank() ? data.getString("creator") : shown;
-        Location loc = Utils.parseLocation(data.getSection("loc"));
-        this.level = data.getSection("loc").getString("level");
-        this.loc = loc;
+        this.original = new ConfigSection(stored);
+        this.name = stored.getString("name");
+        this.type = stored.getString("type");
+        this.owner = parseUuid(stored.getString("owner", ""));
+        this.ownerName = shown.isBlank() ? stored.getString("creator") : shown;
+        this.location = Utils.parseLocation(position);
+        this.level = position.getString("level");
     }
 
     /** 不是合法 UUID 字串時回傳 null（視為沒有 owner）。 */
@@ -56,25 +48,12 @@ public class HomePoint implements BasePoint {
         catch (IllegalArgumentException e) { return null; }
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
 
-    @Override
-    public String getName() {
-        return name;
-    }
-
-    @Override
-    public String getType() {
-        return type;
-    }
+    public String getName() { return name; }
 
     /** 最後已知的擁有者名稱（相容舊 API）。 */
-    @Override
-    public String getCreator() {
-        return ownerName;
-    }
+    public String getCreator() { return ownerName; }
 
     /** 擁有者 UUID；legacy 住家為 null。 */
     public UUID getOwner() {
@@ -99,18 +78,13 @@ public class HomePoint implements BasePoint {
         this.ownerName = ownerName;
     }
 
-    @Override
-    public Location getLocation() {
-        return loc;
-    }
+    public Location getLocation() { return location; }
 
     /** Player 與 UUID 以 UUID 比對；字串為名稱（不分大小寫），只作為舊 API 相容。legacy 住家不屬於任何 Player／UUID。 */
-    @Override
-    public boolean isCreator(Object creator) {
-        if (creator instanceof Player player) creator = player.getUniqueId();
-        if (creator instanceof UUID uuid) return uuid.equals(owner);
-        if (creator instanceof String text) return ownerName != null && ownerName.equalsIgnoreCase(text);
-        return false;
+    public boolean isCreator(Object who) {
+        Object key = who instanceof Player player ? player.getUniqueId() : who;
+        if (key instanceof UUID uuid) return uuid.equals(owner);
+        return key instanceof String text && ownerName != null && ownerName.equalsIgnoreCase(text);
     }
 
     public ConfigSection getRawData() {
@@ -122,11 +96,11 @@ public class HomePoint implements BasePoint {
         data.set("ownerName", ownerName);
         ConfigSection oldPosition = original.getSection("loc");
         ConfigSection position = oldPosition == null ? new ConfigSection() : new ConfigSection(oldPosition);
-        position.set("x", loc.x);
-        position.set("y", loc.y);
-        position.set("z", loc.z);
-        position.set("yaw", loc.yaw);
-        position.set("pitch", loc.pitch);
+        position.set("x", location.x);
+        position.set("y", location.y);
+        position.set("z", location.z);
+        position.set("yaw", location.yaw);
+        position.set("pitch", location.pitch);
         position.set("level", level);
         data.set("loc", position);
         return data;
