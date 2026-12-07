@@ -126,6 +126,24 @@
 | `window-search-threshold` | 項目超過此數才顯示搜尋／排序按鈕 |
 | `window-icons` | 選單按鈕是否顯示圖示（使用遊戲內建圖示） |
 
+### 自訂住家名額
+
+名額以每位玩家為單位。玩家預設有 `tokaportal.home.use`，可使用一般名額。擁有 `tokaportal.home.expanded` 的玩家改用擴充名額。
+
+例如，要讓一般玩家有 5 個住家、指定身分組有 10 個住家，請在伺服器的 `plugins/tokaPortal/config.yml` 找到既有的 `homes:` 區塊，修改以下兩個欄位，並保留區塊內的其他設定。
+
+```yaml
+homes:
+  default-limit: 5
+  expanded-limit: 10
+```
+
+用伺服器的權限管理插件將 `tokaportal.home.expanded` 授予指定身分組或玩家，再執行 `/portal reload`。擴充名額是每人總上限，以上例為 10 個。降低上限後，既有住家仍可查看、傳送和刪除，住家數低於新上限後才可新增。
+
+### 獨立安裝
+
+把 `tokaPortal` 的 JAR 放進相容 Nukkit 伺服器的 `plugins` 資料夾。儲存與語言函式庫已隨 JAR 打包。只裝 `tokaPortal` 時，預設的 `unrestricted` 模式支援私人住家。若選擇 `allow-list`，新設住家需要啟用 `tokaRegions` 並設定區域清單。既有住家的查看、傳送與刪除仍可使用。
+
 ## 串接
 
 | 方法／事件 | 參數 | 用途 |
