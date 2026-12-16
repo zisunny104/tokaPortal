@@ -14,7 +14,7 @@ public class NextCommand extends Command {
         super("next", Main.text("cmd.next.desc"));
         this.setUsage(Main.text("cmd.next.usage"));
         this.commandParameters.clear();
-        this.commandParameters.put("help", new CommandParameter[]{CommandParameter.newEnum(Main.text("param.action"), new String[]{"help"})});
+        this.commandParameters.put("help", new CommandParameter[]{CommandParameter.newEnum(Main.text("param.action"), unique(new String[]{"help"}))});
     }
 
     public boolean execute(CommandSender sender, String label, String[] args) {
@@ -25,5 +25,10 @@ public class NextCommand extends Command {
             sender.sendMessage(Main.text("err.playerOnly"));
         }
         return false;
+    }
+
+    /** The client merges enums by name, so the name is made from the values. */
+    private static cn.nukkit.command.data.CommandEnum unique(String... values) {
+        return new cn.nukkit.command.data.CommandEnum("toka_" + String.join("_", values), values);
     }
 }

@@ -16,7 +16,7 @@ public class SpawnCommand extends Command {
         super("spawn", Main.text("cmd.spawn.desc"));
         this.setUsage(Main.text("cmd.spawn.usage"));
         this.commandParameters.clear();
-        this.commandParameters.put("help", new CommandParameter[]{CommandParameter.newEnum(Main.text("param.action"), new String[]{"help"})});
+        this.commandParameters.put("help", new CommandParameter[]{CommandParameter.newEnum(Main.text("param.action"), unique(new String[]{"help"}))});
     }
 
     @Override
@@ -32,5 +32,10 @@ public class SpawnCommand extends Command {
             sender.sendMessage(Main.text("err.playerOnly"));
         }
         return false;
+    }
+
+    /** The client merges enums by name, so the name is made from the values. */
+    private static cn.nukkit.command.data.CommandEnum unique(String... values) {
+        return new cn.nukkit.command.data.CommandEnum("toka_" + String.join("_", values), values);
     }
 }
