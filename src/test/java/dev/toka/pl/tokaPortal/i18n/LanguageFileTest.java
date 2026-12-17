@@ -100,7 +100,7 @@ class LanguageFileTest {
     @Test
     void argumentsAreFilledInOrder() {
         Messages messages = messages(new ArrayList<>());
-        assertEquals("§7[傳送]§r§a傳送點 A 建立成功", messages.text("msg.point.created", "A"));
+        assertEquals("§7[傳送]§r §a傳送點 A 建立成功", messages.text("msg.point.created", "A"));
         assertTrue(messages.text("msg.point.arrived", "A", "B").contains("A"));
     }
 }

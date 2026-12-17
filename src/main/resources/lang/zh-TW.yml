@@ -187,79 +187,79 @@ help:
 err:
   # ${0}=玩家名稱
   player:
-    notFound: "§7[傳送]§r§c找不到玩家 §a${0}"
+    notFound: "§7[傳送]§r §c找不到玩家 §a${0}"
   legacy:
     # ${0}=舊名稱
-    notFound: "§7[傳送]§r§c沒有名稱為 §a${0} §c的舊名稱住家或傳送點"
-    homeNameConflict: "§7[傳送]§r§c接收者已有同名住家。發生衝突的舊住家仍保留，請先處理名稱衝突再試一次。"
-  playerOnly: "§7[傳送]§r§c請在遊戲內使用此指令"
-  noPermission: "§7[傳送]§r§c權限不足"
+    notFound: "§7[傳送]§r §c沒有名稱為 §a${0} §c的舊名稱住家或傳送點"
+    homeNameConflict: "§7[傳送]§r §c接收者已有同名住家。發生衝突的舊住家仍保留，請先處理名稱衝突再試一次。"
+  playerOnly: "§7[傳送]§r §c請在遊戲內使用此指令"
+  noPermission: "§7[傳送]§r §c權限不足"
 
   # ${0}=功能代碼（PLAYERS、REGIONS、LAND、CITY_PASS）
-  featureOff: "§7[傳送]§r§c此功能暫時不可用：缺少 §a${0}§c。"
-  worldNotLoaded: "§7[傳送]§r§c目的地世界尚未載入，無法傳送。"
+  featureOff: "§7[傳送]§r §c此功能暫時不可用：缺少 §a${0}§c。"
+  worldNotLoaded: "§7[傳送]§r §c目的地世界尚未載入，無法傳送。"
   # ${0} = 區域名稱
   # ${0}=輸入的名稱、${1}=可傳送的區域
-  regionUnknown: "§7[傳送]§r§c找不到區域 §a${0}§c；可傳送的區域：§a${1}"
-  regionNoTeleport: "§7[傳送]§r§c區域 §a${0} §c還沒有設定傳送點；管理員請站在要傳送到的位置輸入 §a/region settp§c。"
-  portalCooldown: "§7[傳送]§r§c傳送冷卻中"
+  regionUnknown: "§7[傳送]§r §c找不到區域 §a${0}§c；可傳送的區域：§a${1}"
+  regionNoTeleport: "§7[傳送]§r §c區域 §a${0} §c還沒有設定傳送點；管理員請站在要傳送到的位置輸入 §a/region settp§c。"
+  portalCooldown: "§7[傳送]§r §c傳送冷卻中"
   history:
-    none: "§7[傳送]§r§c尚無傳送紀錄。"
-    noTarget: "§7[傳送]§r§c沒有可前往的傳送紀錄。"
-    worldNotLoaded: "§7[傳送]§r§c紀錄的世界尚未載入。"
+    none: "§7[傳送]§r §c尚無傳送紀錄。"
+    noTarget: "§7[傳送]§r §c沒有可前往的傳送紀錄。"
+    worldNotLoaded: "§7[傳送]§r §c紀錄的世界尚未載入。"
   tpa:
-    pending: "§7[傳送]§r§c對方仍有待處理的傳送請求。"
-    self: "§7[傳送]§r§c不能傳送到自己身邊。"
+    pending: "§7[傳送]§r §c對方仍有待處理的傳送請求。"
+    self: "§7[傳送]§r §c不能傳送到自己身邊。"
     # 勿擾中不多說明原因
-    dnd: "§7[傳送]§r§c對方勿擾中"
-    senderBusy: "§7[傳送]§r§c你還有未結束的傳送請求，可用 /tpcancel 取消。"
-    noRequest: "§7[傳送]§r§c目前沒有傳送請求。"
-    pullDenied: "§7[傳送]§r§e沒有權限強制把人帶過來。"
-    forcedNoAccept: "§7[傳送]§r§e這是強制傳送，無需同意；要阻止請用 /tpdeny。"
-    noSent: "§7[傳送]§r§c你沒有發出的傳送請求。"
-    gone: "§7[傳送]§r§c對方已離線。"
+    dnd: "§7[傳送]§r §c對方勿擾中"
+    senderBusy: "§7[傳送]§r §c你還有未結束的傳送請求，可用 /tpcancel 取消。"
+    noRequest: "§7[傳送]§r §c目前沒有傳送請求。"
+    pullDenied: "§7[傳送]§r §e沒有權限強制把人帶過來。"
+    forcedNoAccept: "§7[傳送]§r §e這是強制傳送，無需同意；要阻止請用 /tpdeny。"
+    noSent: "§7[傳送]§r §c你沒有發出的傳送請求。"
+    gone: "§7[傳送]§r §c對方已離線。"
   home:
-    nameEmpty: "§7[傳送]§r§c住家名稱不得為空!"
-    nameInvalid: "§7[傳送]§r§c住家名稱需為 1 到 32 個字，且不能含有控制字元或 §。"
-    reservedName: "§7[傳送]§r§c「§a${0}§c」是保留字，不能當住家名稱。"
-    exists: "§7[傳送]§r§c已存在同名住家。"
-    disabled: "§7[傳送]§r§c私人住家目前未開放。"
-    limit: "§7[傳送]§r§c住家已達上限（${0} 個）。請先刪除一個住家。"
-    regionUnavailable: "§7[傳送]§r§c住家區域設定尚未就緒，暫時無法新增住家。"
-    regionDenied: "§7[傳送]§r§c此區域無法設置住家。"
-    saveFailed: "§7[傳送]§r§c資料儲存失敗，住家未建立。"
-    deleteFailed: "§7[傳送]§r§c資料儲存失敗，住家未刪除。"
-    delNotFound: "§7[傳送]§r§c找不到要刪除的住家!"
-    unknown: "§7[傳送]§r§c發生未知錯誤，未做任何修改。"
+    nameEmpty: "§7[傳送]§r §c住家名稱不得為空!"
+    nameInvalid: "§7[傳送]§r §c住家名稱需為 1 到 32 個字，且不能含有控制字元或 §。"
+    reservedName: "§7[傳送]§r §c「§a${0}§c」是保留字，不能當住家名稱。"
+    exists: "§7[傳送]§r §c已存在同名住家。"
+    disabled: "§7[傳送]§r §c私人住家目前未開放。"
+    limit: "§7[傳送]§r §c住家已達上限（${0} 個）。請先刪除一個住家。"
+    regionUnavailable: "§7[傳送]§r §c住家區域設定尚未就緒，暫時無法新增住家。"
+    regionDenied: "§7[傳送]§r §c此區域無法設置住家。"
+    saveFailed: "§7[傳送]§r §c資料儲存失敗，住家未建立。"
+    deleteFailed: "§7[傳送]§r §c資料儲存失敗，住家未刪除。"
+    delNotFound: "§7[傳送]§r §c找不到要刪除的住家!"
+    unknown: "§7[傳送]§r §c發生未知錯誤，未做任何修改。"
     # ${0}=住家名稱
-    notFound: "§7[傳送]§r§c住家 §a${0} §c無法傳送(不存在)"
+    notFound: "§7[傳送]§r §c住家 §a${0} §c無法傳送(不存在)"
   land:
     # ${0}=領地名稱
-    notFound: "§7[傳送]§r§c領地 §a${0} §c無法傳送(不存在)"
-    ambiguous: "§7[傳送]§r§c領地名稱重複，請從 /tpl 清單選擇。"
-    unavailable: "§7[傳送]§r§c領地傳送目前不可用，請確認 tokaLand 已啟用且資料就緒。"
+    notFound: "§7[傳送]§r §c領地 §a${0} §c無法傳送(不存在)"
+    ambiguous: "§7[傳送]§r §c領地名稱重複，請從 /tpl 清單選擇。"
+    unavailable: "§7[傳送]§r §c領地傳送目前不可用，請確認 tokaLand 已啟用且資料就緒。"
   point:
-    createDisabled: "§7[傳送]§r§c傳送點建立失敗，整合功能已關閉。"
-    duplicate: "§7[傳送]§r§c傳送點建立失敗(重名)"
-    reservedName: "§7[傳送]§r§c「§a${0}§c」是保留字，不能當傳送點名稱。"
-    nameInvalid: "§7[傳送]§r§c傳送點建立失敗：名稱需為 1 到 32 個字，且不能含有控制字元或 §"
-    deleteDisabled: "§7[傳送]§r§c傳送點刪除失敗，整合功能已關閉。"
-    deleteDenied: "§7[傳送]§r§c傳送點刪除失敗：權限不足"
-    deleteNotFound: "§7[傳送]§r§c傳送點刪除失敗：傳送點不存在"
-    deleteNameInvalid: "§7[傳送]§r§c傳送點刪除失敗：名稱無效"
+    createDisabled: "§7[傳送]§r §c傳送點建立失敗，整合功能已關閉。"
+    duplicate: "§7[傳送]§r §c傳送點建立失敗(重名)"
+    reservedName: "§7[傳送]§r §c「§a${0}§c」是保留字，不能當傳送點名稱。"
+    nameInvalid: "§7[傳送]§r §c傳送點建立失敗：名稱需為 1 到 32 個字，且不能含有控制字元或 §"
+    deleteDisabled: "§7[傳送]§r §c傳送點刪除失敗，整合功能已關閉。"
+    deleteDenied: "§7[傳送]§r §c傳送點刪除失敗：權限不足"
+    deleteNotFound: "§7[傳送]§r §c傳送點刪除失敗：傳送點不存在"
+    deleteNameInvalid: "§7[傳送]§r §c傳送點刪除失敗：名稱無效"
     # ${0}=傳送點名稱
-    cannotTeleport: "§7[傳送]§r§c傳送點 §a${0} §c無法傳送"
+    cannotTeleport: "§7[傳送]§r §c傳送點 §a${0} §c無法傳送"
   world:
     # ${0}=世界名稱
-    cannotTeleport: "§7[傳送]§r§c世界 §a${0} §c無法傳送(錯誤的名稱或是未載入)"
+    cannotTeleport: "§7[傳送]§r §c世界 §a${0} §c無法傳送(錯誤的名稱或是未載入)"
   wild:
-    worldOnly: "§7[傳送]§r§c此世界不能使用 /wild，可用世界：§a${0}"
+    worldOnly: "§7[傳送]§r §c此世界不能使用 /wild，可用世界：§a${0}"
     # ${0}=剩餘秒數
-    cooldown: "§7[傳送]§r§c冷卻中，剩餘 §a${0} §c秒"
-    cancelled: "§7[傳送]§r§c傳送被取消，未扣冷卻"
-    noSafeSpot: "§7[傳送]§r§e找不到安全落點，未扣冷卻"
+    cooldown: "§7[傳送]§r §c冷卻中，剩餘 §a${0} §c秒"
+    cancelled: "§7[傳送]§r §c傳送被取消，未扣冷卻"
+    noSafeSpot: "§7[傳送]§r §e找不到安全落點，未扣冷卻"
   portal:
-    reloadFailed: "§7[傳送]§r§c重新載入失敗，請看後台訊息。"
+    reloadFailed: "§7[傳送]§r §c重新載入失敗，請看後台訊息。"
   # 住家資料無法開啟（啟動失敗時的例外訊息）
   storageOpen: "住家資料無法開啟，請檢查設定與資料檔。"
 
@@ -269,10 +269,10 @@ err:
 msg:
   # 舊名稱住家（尚未對應玩家 UUID）
   legacy:
-    usage: "§7[傳送]§r§7/portal legacy <list [頁]|claim <名稱> <玩家>>"
-    empty: "§7[傳送]§r§b沒有尚未取回的舊名稱住家或傳送點"
+    usage: "§7[傳送]§r §7/portal legacy <list [頁]|claim <名稱> <玩家>>"
+    empty: "§7[傳送]§r §b沒有尚未取回的舊名稱住家或傳送點"
     # ${0}=名稱數
-    header: "§7[傳送]§r§b尚未取回的舊名稱共 §a${0} §b筆，同名玩家登入會自動取回"
+    header: "§7[傳送]§r §b尚未取回的舊名稱共 §a${0} §b筆，同名玩家登入會自動取回"
     # 清單標示的類型
     typeHome: "住家"
     typePoint: "傳送點"
@@ -280,34 +280,34 @@ msg:
     line: "§a${0} §7- §b${1} 個${2}"
     lineDisputed: "§a${0} §7- §b${1} 個${2} §e（爭議：已有其他玩家使用此名稱，需手動指定）"
     # ${0}=舊名稱、${1}=玩家、${2}=住家數、${3}=傳送點數
-    claimed: "§7[傳送]§r§a已把舊名稱 ${0} 交給 ${1}：住家 ${2} 個、傳送點 ${3} 個"
+    claimed: "§7[傳送]§r §a已把舊名稱 ${0} 交給 ${1}：住家 ${2} 個、傳送點 ${3} 個"
   tpa:
     # ${0}=發出請求的玩家名稱
-    autoAccepted: "§7[傳送]§r§b已自動同意 §a${0} §b的傳送請求"
+    autoAccepted: "§7[傳送]§r §b已自動同意 §a${0} §b的傳送請求"
     # ${0}=目標玩家名稱
-    arrived: "§7[傳送]§r§a您已傳送到玩家 ${0} 身旁"
+    arrived: "§7[傳送]§r §a您已傳送到玩家 ${0} 身旁"
     # ${0}=目標玩家名稱
-    sent: "§7[傳送]§r§b已向 §a${0} §b發送傳送要求"
+    sent: "§7[傳送]§r §b已向 §a${0} §b發送傳送要求"
     # ${0}=拒絕的玩家名稱
-    declined: "§7[傳送]§r§e玩家 §a${0} §e取消你的傳送要求"
+    declined: "§7[傳送]§r §e玩家 §a${0} §e取消你的傳送要求"
     # ${0}=目標玩家名稱
-    sentHere: "§7[傳送]§r§b已請 §a${0} §b傳送到你身邊"
+    sentHere: "§7[傳送]§r §b已請 §a${0} §b傳送到你身邊"
     # ${0}=目標玩家名稱、${1}=等待秒數
-    forced: "§7[傳送]§r§b將在 §a${1} §b秒後傳送到 §a${0} §b身邊"
-    pulled: "§7[傳送]§r§b將在 §a${1} §b秒後把 §a${0} §b帶到你身邊"
+    forced: "§7[傳送]§r §b將在 §a${1} §b秒後傳送到 §a${0} §b身邊"
+    pulled: "§7[傳送]§r §b將在 §a${1} §b秒後把 §a${0} §b帶到你身邊"
     # ${0}=目標玩家名稱
-    expired: "§7[傳送]§r§e給 §a${0} §e的傳送要求已逾時"
-    denied: "§7[傳送]§r§b已拒絕傳送要求"
+    expired: "§7[傳送]§r §e給 §a${0} §e的傳送要求已逾時"
+    denied: "§7[傳送]§r §b已拒絕傳送要求"
     # ${0}=取消的玩家名稱
-    withdrawn: "§7[傳送]§r§e玩家 §a${0} §e取消了傳送要求"
-    stopped: "§7[傳送]§r§b已取消傳送要求"
+    withdrawn: "§7[傳送]§r §e玩家 §a${0} §e取消了傳送要求"
+    stopped: "§7[傳送]§r §b已取消傳送要求"
   tpauto:
     # ${0}=目前設定（開啟或關閉）、${1}=來源（你的設定或伺服器預設）
-    status: "§7[傳送]§r§b自動同意目前§a${0}§b（${1}）"
-    "on": "§7[傳送]§r§b已開啟自動同意：別人傳送到你身旁或帶你過去時不再詢問"
-    "off": "§7[傳送]§r§b已關閉自動同意：每次都會詢問你"
+    status: "§7[傳送]§r §b自動同意目前§a${0}§b（${1}）"
+    "on": "§7[傳送]§r §b已開啟自動同意：別人傳送到你身旁或帶你過去時不再詢問"
+    "off": "§7[傳送]§r §b已關閉自動同意：每次都會詢問你"
     # ${0}=目前伺服器預設（開啟或關閉）
-    default: "§7[傳送]§r§b已改為跟隨伺服器預設（目前預設：§a${0}§b）"
+    default: "§7[傳送]§r §b已改為跟隨伺服器預設（目前預設：§a${0}§b）"
     onWord: "開啟"
     offWord: "關閉"
     ownWord: "你的設定"
@@ -315,40 +315,40 @@ msg:
   dnd:
     # ${0}=最多分鐘數
     # on、off 是 YAML 的布林字，key 一定要加引號
-    "on": "§7[傳送]§r§b勿擾已開啟，最多 §a${0} §b分鐘"
-    onUnlimited: "§7[傳送]§r§b勿擾已開啟"
-    "off": "§7[傳送]§r§b勿擾已關閉"
-    expired: "§7[傳送]§r§b勿擾時間到，已自動關閉"
+    "on": "§7[傳送]§r §b勿擾已開啟，最多 §a${0} §b分鐘"
+    onUnlimited: "§7[傳送]§r §b勿擾已開啟"
+    "off": "§7[傳送]§r §b勿擾已關閉"
+    expired: "§7[傳送]§r §b勿擾時間到，已自動關閉"
   history:
     # ${0}=目的地名稱（status.history.next 或 status.history.back）
-    arrived: "§7[傳送]§r§a已返回${0}"
+    arrived: "§7[傳送]§r §a已返回${0}"
   spawn:
-    arrived: "§7[傳送]§r§a已傳送至重生點"
+    arrived: "§7[傳送]§r §a已傳送至重生點"
   home:
     # ${0}=住家名稱
-    set: "§7[傳送]§r§a已成功設定住家 ${0} !"
-    deleted: "§7[傳送]§r§a成功刪除住家!"
+    set: "§7[傳送]§r §a已成功設定住家 ${0} !"
+    deleted: "§7[傳送]§r §a成功刪除住家!"
   land:
     # ${0}=領地名稱
-    arrived: "§7[傳送]§r§a已傳送至領地 ${0}"
+    arrived: "§7[傳送]§r §a已傳送至領地 ${0}"
   point:
     # ${0}=傳送點名稱
-    created: "§7[傳送]§r§a傳送點 ${0} 建立成功"
+    created: "§7[傳送]§r §a傳送點 ${0} 建立成功"
     # ${0}=傳送點名稱
-    deleted: "§7[傳送]§r§a傳送點 ${0} 成功移除"
+    deleted: "§7[傳送]§r §a傳送點 ${0} 成功移除"
     # ${0}=傳送點名稱、${1}=傳送點說明
-    arrived: "§7[傳送]§r§b已傳送至傳送點 §a${0} §b( ${1} §b)"
-    usage: "§7[傳送]§r§7/portal point <set|del> <名稱> [類型]"
+    arrived: "§7[傳送]§r §b已傳送至傳送點 §a${0} §b( ${1} §b)"
+    usage: "§7[傳送]§r §7/portal point <set|del> <名稱> [類型]"
   portal:
-    serverUnavailable: "§7[傳送]§r§e尚未提供跨伺服器目的地管理功能。"
-    reloaded: "§7[傳送]§r§a已重新載入設定、語系與資料。"
+    serverUnavailable: "§7[傳送]§r §e尚未提供跨伺服器目的地管理功能。"
+    reloaded: "§7[傳送]§r §a已重新載入設定、語系與資料。"
   world:
     # ${0}=世界名稱
-    arrived: "§7[傳送]§r§a已傳送至世界 ${0}"
+    arrived: "§7[傳送]§r §a已傳送至世界 ${0}"
     # ${0}=世界名稱
-    loadedArrived: "§7[傳送]§r§a已載入並傳送至世界 ${0}"
+    loadedArrived: "§7[傳送]§r §a已載入並傳送至世界 ${0}"
   wild:
-    success: "§7[傳送]§r§a隨機傳送成功"
+    success: "§7[傳送]§r §a隨機傳送成功"
 
 # ---------------------------------------------------------------
 # 表單（UI）與標題字幕
