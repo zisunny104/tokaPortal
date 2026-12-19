@@ -11,8 +11,6 @@ import dev.toka.pl.tokaPortal.form.home.HomeWindows;
 import dev.toka.pl.tokaPortal.utils.HomeRules;
 import dev.toka.pl.tokaPortal.utils.Portal;
 
-import java.util.Locale;
-
 /** /home: list, set, edit and delete homes. */
 public class HomeCommand extends Command {
     public HomeCommand() {
@@ -29,18 +27,18 @@ public class HomeCommand extends Command {
         var basic = new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), true, "TokaPortalHomeView", java.util.List.of("list", "edit"))};
         var set = new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), false, "TokaPortalHomeSet", java.util.List.of("set")),
                 CommandParameter.newType(Main.text("param.newHomeName"), true, CommandParamType.STRING)};
-        var del = new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), false, "TokaPortalHomeDelete", java.util.List.of("del")),
+        var del = new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), false, "TokaPortalHomeDelete", java.util.List.of(CommandAction.DELETE.word)),
                 CommandParameter.newType(Main.text("param.homeName"), true, CommandParamType.STRING)};
         var help = CommandSuggestions.help();
         if (names.isEmpty()) return CommandSuggestions.parameters(data, basic, set, del, help);
         return CommandSuggestions.parameters(data, basic, set, del, help,
-                new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), false, "TokaPortalHomeDelete", java.util.List.of("del")),
+                new CommandParameter[]{CommandSuggestions.names(Main.text("param.action"), false, "TokaPortalHomeDelete", java.util.List.of(CommandAction.DELETE.word)),
                         CommandSuggestions.names(Main.text("param.homeName"), true, "TokaPortalHomes", names)});
     }
 
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
-        String action = args.length == 0 ? "list" : args[0].toLowerCase(Locale.ROOT);
+        String action = args.length == 0 ? "list" : CommandAction.DELETE.normalize(args[0]);
         if (action.equals("help")) {
             Main.help(sender, "home");
             return true;
@@ -56,7 +54,7 @@ public class HomeCommand extends Command {
                 if (name == null) HomeWindows.sendSet(player);
                 else Portal.setHome(player, name);
             }
-            case "del" -> {
+            case "delete" -> {
                 if (name == null) HomeWindows.sendEditList(player);
                 else HomeWindows.sendDelete(player, name);
             }

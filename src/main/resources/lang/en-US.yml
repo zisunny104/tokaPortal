@@ -5,13 +5,13 @@ cmd:
     usage: "/back"
   home:
     desc: "Home commands"
-    usage: "/home [list|edit|set [name]|del [name]|help]"
+    usage: "/home [list|edit|set [name]|delete [name]|help]"
   next:
     desc: "Go to the next teleport position"
     usage: "/next"
   portal:
     desc: "Teleport commands"
-    usage: "/portal [point [add|set|del <name> [type]]|legacy <list [page]|claim <name> <player>>|plan <status|mode|fields>|server|reload|help [page]]"
+    usage: "/portal [point [set|delete <name> [type]]|legacy <list [page]|claim <name> <player>>|plan <status|mode|fields>|server|reload|help [page]]"
   spawn:
     desc: "Return to spawn"
     usage: "/spawn"
@@ -81,7 +81,7 @@ help:
     - "§e/home list §7- §bOpen the home list and teleport"
     - "§e/home edit §7- §bOpen the home edit list"
     - "§e/home set [name] §7- §bSet a home here; without a name a form opens"
-    - "§e/home del [name] §7- §bDelete a home; without a name the edit list opens"
+    - "§e/home delete [name] §7- §bDelete a home; without a name the edit list opens"
     - "§e/home help §7- §bShow this help"
   next:
     - "§6=== §f§l/next help§r §6==="
@@ -96,7 +96,7 @@ help:
   portal:
     - "§6=== §f§l/portal help§r §6==="
     - "§e/portal §7- §bOpen the teleport menu"
-    - "§e/portal point §7[add|set|del <name> [type]] §7- §bPublic warps: no argument opens management; del is for the creator or OP (tokaPortal.points.manage); /tpp can replace point"
+    - "§e/portal point §7[set|delete <name> [type]] §7- §bPublic warps: no argument opens management; delete is for the creator or OP (tokaPortal.points.manage)"
     - "§e/portal legacy list [page] | claim <name> <player> §7- §bOld name homes and warps: list them, or give all to a player (OP)"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|field> §7- §bPlan display settings (tokaPortal.admin)"
     - "§e/portal server §7- §bCross-server destinations (not available yet)"
@@ -278,7 +278,7 @@ msg:
     created: "§7[Teleport]§r §aWarp ${0} created"
     deleted: "§7[Teleport]§r §aWarp ${0} removed"
     arrived: "§7[Teleport]§r §bTeleported to warp §a${0} §b( ${1} §b)"
-    usage: "§7[Teleport]§r §7/portal point <set|del> <name> [type]"
+    usage: "§7[Teleport]§r §7/portal point <set|delete> <name> [type]"
   portal:
     serverUnavailable: "§7[Teleport]§r §eCross-server destinations are not available yet."
     reloaded: "§7[Teleport]§r §aSettings, language and data reloaded."

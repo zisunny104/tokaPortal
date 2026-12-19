@@ -15,13 +15,13 @@ cmd:
     usage: "/back"
   home:
     desc: "住家系統指令"
-    usage: "/home [list|edit|set [名稱]|del [名稱]|help]"
+    usage: "/home [list|edit|set [名稱]|delete [名稱]|help]"
   next:
     desc: "前往下個傳送地點"
     usage: "/next"
   portal:
     desc: "傳送系統指令"
-    usage: "/portal [point [add|set|del <名稱> [類型]]|legacy <list [頁]|claim <名稱> <玩家>>|plan <status|mode|fields>|server|reload|help [頁]]"
+    usage: "/portal [point [set|delete <名稱> [類型]]|legacy <list [頁]|claim <名稱> <玩家>>|plan <status|mode|fields>|server|reload|help [頁]]"
   spawn:
     desc: "回到重生點"
     usage: "/spawn"
@@ -97,7 +97,7 @@ help:
     - "§e/home list §7- §b開啟住家列表並傳送"
     - "§e/home edit §7- §b開啟住家編輯列表"
     - "§e/home set [名稱] §7- §b在目前位置設定住家；不寫名稱會開啟表單"
-    - "§e/home del [名稱] §7- §b刪除住家；不寫名稱會開啟編輯列表"
+    - "§e/home delete [名稱] §7- §b刪除住家；不寫名稱會開啟編輯列表"
     - "§e/home help §7- §b顯示這份說明"
   next:
     - "§6=== §f§l/next 說明§r §6==="
@@ -113,7 +113,7 @@ help:
   portal:
     - "§6=== §f§l/portal 說明§r §6==="
     - "§e/portal §7- §b開啟傳送系統選單"
-    - "§e/portal point §7[add|set|del <名稱> [類型]] §7- §b公共傳送點：不寫參數開管理視窗；del 限建立者或 OP（tokaPortal.points.manage）；/tpp 可代替 point"
+    - "§e/portal point §7[set|delete <名稱> [類型]] §7- §b公共傳送點：不寫參數開管理視窗；delete 限建立者或 OP（tokaPortal.points.manage）"
     - "§e/portal legacy list [頁] | claim <名稱> <玩家> §7- §b舊名稱住家與傳送點：列出，或全部交給指定玩家（OP）"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|欄位> §7- §bPlan 展示設定（tokaPortal.admin）"
     - "§e/portal server §7- §b跨伺服器目的地（尚未提供）"
@@ -338,7 +338,7 @@ msg:
     deleted: "§7[傳送]§r §a傳送點 ${0} 成功移除"
     # ${0}=傳送點名稱、${1}=傳送點說明
     arrived: "§7[傳送]§r §b已傳送至傳送點 §a${0} §b( ${1} §b)"
-    usage: "§7[傳送]§r §7/portal point <set|del> <名稱> [類型]"
+    usage: "§7[傳送]§r §7/portal point <set|delete> <名稱> [類型]"
   portal:
     serverUnavailable: "§7[傳送]§r §e尚未提供跨伺服器目的地管理功能。"
     reloaded: "§7[傳送]§r §a已重新載入設定、語系與資料。"

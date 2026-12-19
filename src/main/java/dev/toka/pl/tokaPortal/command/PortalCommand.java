@@ -46,11 +46,11 @@ public class PortalCommand extends Command {
         overloads.add(new CommandParameter[]{CommandSuggestions.fixed(action, false, "TokaPortalHelp", "help"),
                 CommandParameter.newType(Main.text("param.page"), true, CommandParamType.STRING)});
         if (manage) {
-            var point = CommandSuggestions.fixed(action, false, "TokaPortalPointAction", "point", "tpp");
-            overloads.add(new CommandParameter[]{point, CommandSuggestions.fixed(manageLabel, false, "TokaPortalPointManage", "add", "set"),
+            var point = CommandSuggestions.fixed(action, false, "TokaPortalPointAction", CommandAction.POINT.word);
+            overloads.add(new CommandParameter[]{point, CommandSuggestions.fixed(manageLabel, false, "TokaPortalPointManage", CommandAction.SET.word),
                     CommandParameter.newType(Main.text("param.pointName"), false, CommandParamType.STRING),
                     CommandParameter.newType(Main.text("param.pointType"), true, CommandParamType.STRING)});
-            var del = CommandSuggestions.fixed(manageLabel, false, "TokaPortalPointDelete", "del");
+            var del = CommandSuggestions.fixed(manageLabel, false, "TokaPortalPointDelete", CommandAction.DELETE.word);
             overloads.add(new CommandParameter[]{point, del, CommandParameter.newType(Main.text("param.pointName"), false, CommandParamType.STRING)});
             var points = CommandSuggestions.pointNames();
             if (!points.isEmpty()) overloads.add(new CommandParameter[]{point, del,
@@ -155,18 +155,16 @@ public class PortalCommand extends Command {
             Player player = (Player) sender;
             PlayerInfo pli = getPlayerInfo(player);
             if (args.length > 0) {
-                switch (args[0].toLowerCase()) {
-                    case "tpp":
+                switch (CommandAction.POINT.normalize(args[0])) {
                     case "point": {
                         if (!player.hasPermission(MANAGE)) { player.sendMessage(Main.text("err.noPermission")); return false; }
                         if (args.length < 2) { PointWindows.open(player); return true; }
-                        switch (args[1].toLowerCase()) {
-                            case "add":
+                        switch (CommandAction.pointOperation(args[1])) {
                             case "set":
                                 if (args.length > 2) addPoint(player, args[2], args.length > 3 ? args[3] : "point");
                                 else pli.sendText(Main.text("err.point.nameInvalid"));
                                 break;
-                            case "del":
+                            case "delete":
                                 if (args.length > 2) delPoint(player, args[2]);
                                 else pli.sendText(Main.text("err.point.deleteNameInvalid"));
                                 break;

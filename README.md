@@ -23,7 +23,7 @@
 
 1. 站在要儲存的位置，輸入 `/home set <名稱>`。一般玩家預設可設定 3 個。
 2. 輸入 `/tph` 打開自己的住家清單，或用 `/tph <名稱>` 直接回去。
-3. 輸入 `/home edit` 開啟管理選單，或用 `/home del <名稱>` 選擇要刪除的住家並確認。
+3. 輸入 `/home edit` 開啟管理選單，或用 `/home delete <名稱>` 選擇要刪除的住家並確認。
 
 不同玩家可以使用相同的住家名稱。住家是私人傳送點，床的原版重生點維持原有行為。
 
@@ -57,17 +57,21 @@
 | `/back`、`/next` | 返回前一個／前往下一個傳送位置 |
 | `/tpl [領地名稱或 UUID]` | 傳送到可使用的領地；`/land list` 查 UUID，名稱重複時請用 UUID |
 | `/wild` | 在允許的世界內隨機傳送，並顯示冷卻 |
-| `/home [list｜set｜del｜edit] [名稱]` | 設定、查看或刪除自己的住家 |
+| `/home [list｜set｜delete｜edit] [名稱]` | 設定、查看或刪除自己的住家 |
 | `/tph [名稱]` | 傳送到自己的住家，省略名稱時開啟清單 |
 
-所有指令都可加 `help` 查看說明，例如 `/tpa help`。
+所有指令都可加 `help` 查看說明，例如 `/tpa help`；`/portal help [頁]` 分頁列出總覽，預設每頁 8 行。
+
+子指令補齊與說明使用 `point`、`set`、`delete`。舊寫法 `/portal tpp`、`/portal point add`、`/portal point del` 與 `/home del` 仍可手動輸入，不重複列入補齊。主指令名稱維持不變。
+
+玩家、世界與住家名稱仍保留候選清單與手動輸入，名稱較多時可繼續輸入以縮小範圍；畫面一次顯示幾項與捲動方式由客戶端決定。
 
 ## 管理指令
 
 | 指令 | 用法 | 說明 | 權限 |
 | --- | --- | --- | --- |
 | `/portal point set` | `/portal point set <名稱> [類型]` | 在目前位置建立公共傳送點；類型 `point`（預設）列於「傳送點列表」，`shopbox` 列於「SHOPBOX 傳送列表」 | `tokaPortal.points.manage` |
-| `/portal point del` | `/portal point del <名稱>` | 刪除傳送點（建立者或 OP） | `tokaPortal.points.manage` |
+| `/portal point delete` | `/portal point delete <名稱>` | 刪除傳送點（建立者或 OP） | `tokaPortal.points.manage` |
 | `/portal legacy list` | `/portal legacy list [頁]` | 列出尚未對應玩家 UUID 的舊名稱住家與傳送點，清單標示類型，主控台可用 | OP |
 | `/portal legacy claim` | `/portal legacy claim <名稱> <玩家>` | 把該舊名稱的住家與傳送點交給指定玩家，撞名的住家會保留 | OP |
 | `/tpw` | `/tpw <世界名稱>` | 傳送到世界的安全出生點，世界未載入會先載入 | OP |
