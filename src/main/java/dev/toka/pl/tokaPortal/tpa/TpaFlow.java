@@ -164,6 +164,13 @@ public final class TpaFlow {
             requests.remove(request);
             return;
         }
+        if ((request.kind() == Kind.FORCE || request.kind() == Kind.PULL)
+                && getPlayerInfo(from).tpaTier() == TpaRules.Tier.NORMAL) {
+            requests.remove(request);
+            getPlayerInfo(from).sendText(Main.text("err.tpaPermissionRevoked"));
+            getPlayerInfo(to).sendText(Main.text("err.tpaPermissionRevoked"));
+            return;
+        }
         if (request.tick() > 0) {
             bar(request, from, to);
             return;

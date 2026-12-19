@@ -164,6 +164,7 @@ help:
     - "§e/wild §7- §bRandom teleport in §a${0}§b, cooldown §a${1}§b seconds"
     - "§e/wild help §7- §bShow this help"
 err:
+  tpaPermissionRevoked: "§cThe sender no longer has force-teleport permission. The request was cancelled."
   player:
     notFound: "§7[Teleport]§r §cPlayer §a${0}§c not found"
   legacy:
