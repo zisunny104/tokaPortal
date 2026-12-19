@@ -2,8 +2,6 @@
 
 玩家互傳、公共傳送點、來回傳送、隨機傳送與住家管理。
 
-強制傳送倒數期間，發起者失去對應權限時會取消請求並通知雙方。
-
 ## 快速教學
 
 ### 第一次安裝（管理員）
@@ -48,7 +46,8 @@
 | --- | --- |
 | `/portal` | 開啟傳送選單；`/portal help` 查看所有指令 |
 | `/tpa <玩家代號>` | 例：`/tpa Steve`，向 Steve 提出傳送請求；不寫名稱開啟玩家選單 |
-| `/tpahere <玩家代號>` | 請對方傳送到你身邊，流程與 `/tpa` 相同，方向相反 |
+| `/tpahere <玩家代號>` | 請對方傳送到你身邊，需同意或依對方的自動同意設定處理 |
+| `/tpahere <玩家代號> force` | 強制或靜默層級可發起拉人倒數；對方可用 `/tpdeny` 阻止 |
 | `/tpaccept`、`/tpdeny` | 同意／拒絕別人對你的傳送請求 |
 | `/tpcancel` | 取消你自己發出的傳送請求 |
 | `/dnd [on｜off]` | 勿擾：開啟時別人的傳送請求直接被拒絕，不寫參數切換；只存在記憶體，離線即解除 |
@@ -93,7 +92,7 @@
 | 強制 | 權限 `tokaportal.tpa.force`，或贊助者身分 `toka.identity.sponsor` | 不徵求同意；對方頂端倒數 `tpa.force.delay-seconds` 秒，期間可用 `/tpdeny` 阻止，否則傳送；不受勿擾阻擋 |
 | 靜默 | 權限 `tokaportal.tpa.silent`，或 OP／管理員身分 `toka.identity.admin` | 立刻傳送，不通知對方、沒有倒數、不受勿擾影響；抵達後隱身 `tpa.silent.invisible-seconds` 秒 |
 
-強制與靜默只用在 `/tpa`；`/tpahere` 所有人都需對方同意。`tokaportal.tpa.silent` 預設 OP，`tokaportal.tpa.force`、`tokaportal.dnd.unlimited` 預設無人；身分群組要用節點授權時，把節點加進該群組即可。
+`/tpahere` 一般模式使用同意流程；強制或靜默層級可加上 `force` 發起拉人倒數，期間對方仍可用 `/tpdeny` 阻止。發起者降回一般層級時，倒數中的強制傳送會取消並通知雙方。`tokaportal.tpa.silent` 預設 OP，`tokaportal.tpa.force`、`tokaportal.dnd.unlimited` 預設無人；身分群組要用節點授權時，把節點加進該群組即可。
 所有傳送都經過 `Portal.portal(...)`，`PlayerPortalEvent` 照常觸發，其他插件的限制仍有效。
 
 ## 住家與傳送點擁有者 UUID
