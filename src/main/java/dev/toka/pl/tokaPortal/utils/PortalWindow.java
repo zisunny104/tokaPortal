@@ -99,7 +99,7 @@ public final class PortalWindow {
     private static List<ListMenu.Item> pointItems(String type) {
         List<ListMenu.Item> items = new ArrayList<>();
         for (teleportPoint point : teleportPoint.getPoints().values()) {
-            if (point.getType().equals(type)) items.add(new ListMenu.Item(point.getInfo().replaceAll("§.", ""), null, p -> Portal.toPoint(point, p)));
+            if (point.getType().equals(type)) items.add(new ListMenu.Item(point.getInfo().replaceAll("§.", ""), null, p -> Portal.toPoint(teleportPoint.getPoint(point.getName()), p)));
         }
         return items;
     }

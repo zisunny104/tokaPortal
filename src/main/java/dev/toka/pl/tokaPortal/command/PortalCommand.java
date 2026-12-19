@@ -75,8 +75,15 @@ public class PortalCommand extends Command {
         return CommandSuggestions.parameters(data, overloads.toArray(CommandParameter[][]::new));
     }
 
-    /** Creates a public point at the player's position; the command and the window both come here. */
+    public static boolean requirePointManagement(Player player) {
+        if (player.hasPermission(MANAGE)) return true;
+        player.sendMessage(Main.text("err.noPermission"));
+        return false;
+    }
+
+    /** Creates a public point at the player's position; shared by commands and windows. */
     public static boolean addPoint(Player player, String name, String type) {
+        if (!requirePointManagement(player)) return false;
         PlayerInfo pli = getPlayerInfo(player);
         if (!dev.toka.pl.tokaPortal.utils.Portal.isValidName(name) || !dev.toka.pl.tokaPortal.utils.Portal.isValidName(type)) {
             pli.sendText(Main.text("err.point.nameInvalid"));
@@ -108,6 +115,7 @@ public class PortalCommand extends Command {
 
     /** Deletes a public point when the player made it or is an operator. */
     public static boolean delPoint(Player player, String name) {
+        if (!requirePointManagement(player)) return false;
         PlayerInfo pli = getPlayerInfo(player);
         teleportPoint point = getPoint(name);
         if (point == null) {
