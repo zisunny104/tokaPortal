@@ -33,6 +33,9 @@ cmd:
   dnd:
     desc: "Do not disturb: receive no teleport requests"
     usage: "/dnd [on|off]"
+  tps:
+    desc: "Switch servers"
+    usage: "/tps [ID or name] | /tps <host> <port>"
   tph:
     desc: "Teleport to one of your homes"
     usage: "/tph [home name]"
@@ -77,7 +80,7 @@ help:
     - "§e/back help §7- §bShow this help"
   home:
     - "§6=== §f§l/home help§r §6==="
-    - "§e/home §7- §bOpen the home list and teleport"
+    - "§e/home §7- §bOpen the home menu to add, teleport or manage homes"
     - "§e/home list §7- §bOpen the home list and teleport"
     - "§e/home edit §7- §bOpen the home edit list"
     - "§e/home set [name] §7- §bSet a home here; without a name a form opens"
@@ -99,8 +102,8 @@ help:
     - "§e/portal point §7[set|delete <name> [type]] §7- §bPublic warps: no argument opens management; delete is for the creator or OP (tokaPortal.points.manage)"
     - "§e/portal legacy list [page] | claim <name> <player> §7- §bOld name homes and warps: list them, or give all to a player (OP)"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|field> §7- §bPlan display settings (tokaPortal.admin)"
-    - "§e/portal server §7- §bCross-server destinations (not available yet)"
     - "§e/portal reload §7- §bRead settings, language and data again (tokaPortal.admin)"
+    - "§e/tps [ID or name] | /tps <host> <port> §7- §bSwitch servers; no arguments opens the list"
     - "§e/portal help [page] §7- §bCommand overview in pages"
   spawn:
     - "§6=== §f§l/spawn help§r §6==="
@@ -129,6 +132,9 @@ help:
     - "§6=== §f§l/dnd help§r §6==="
     - "§e/dnd [on|off] §7- §bDo not disturb: while on, nobody can send you requests; no argument toggles it"
     - "§e/dnd help §7- §bShow this help"
+  tps:
+    - "§e/tps [ID or name] | /tps <host> <port> §7- §bSwitch servers; no arguments opens the list"
+    - "§e/tps help"
   tph:
     - "§6=== §f§l/tph help§r §6==="
     - "§e/tph <home name> §7- §bTeleport to one of your homes"
@@ -281,7 +287,6 @@ msg:
     arrived: "§7[Teleport]§r §bTeleported to warp §a${0} §b( ${1} §b)"
     usage: "§7[Teleport]§r §7/portal point <set|delete> <name> [type]"
   portal:
-    serverUnavailable: "§7[Teleport]§r §eCross-server destinations are not available yet."
     reloaded: "§7[Teleport]§r §aSettings, language and data reloaded."
   world:
     arrived: "§7[Teleport]§r §aTeleported to world ${0}"
@@ -450,9 +455,31 @@ status:
     next: "next teleport position"
     back: "previous teleport position"
 plan:
+  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|fields...>'
   noPermission: '§cYou do not have permission to manage the Plan display.'
   configured: '§aPlan settings saved; /${0} plan status to view.'
-  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|fields...>'
   playerHomes: 'Homes'
   totalHomes: 'Homes on the server'
   publicPoints: 'Public warps on the server'
+
+homeMenu:
+  usage: "${0} / ${1} homes saved. A new home uses your position when you submit."
+  title: "Homes"
+  teleport: "Teleport home"
+  create: "Add home"
+  manage: "Manage homes"
+
+serverTransfer:
+  destination: "server"
+  host: "host"
+  port: "port"
+  invalid: "§cInvalid host, or port outside the range 1–65535."
+  connecting: "§bConnecting to ${0}:${1}…"
+  notFound: "§cDestination not found. Use /tps for the list, or /tps <host> <port>."
+  ambiguous: "§eMultiple destinations share this name. Use an ID from the list."
+  changed: "§eDestination changed or access denied. Open the list again."
+  badEntry: "Skipped invalid server destination or duplicate ID: ${0}"
+  list:
+    title: "Servers"
+    hint: "Select a destination."
+    empty: "No destinations available."

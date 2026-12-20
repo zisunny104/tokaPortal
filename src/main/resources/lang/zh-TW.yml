@@ -43,6 +43,9 @@ cmd:
   dnd:
     desc: "勿擾：不接收傳送請求"
     usage: "/dnd [on|off]"
+  tps:
+    desc: "切換伺服器"
+    usage: "/tps [ID 或名稱] | /tps <位址> <連接埠>"
   tph:
     desc: "傳送至住家"
     usage: "/tph [住家名稱]"
@@ -93,7 +96,7 @@ help:
     - "§e/back help §7- §b顯示這份說明"
   home:
     - "§6=== §f§l/home 說明§r §6==="
-    - "§e/home §7- §b開啟住家列表並傳送"
+    - "§e/home §7- §b開啟住家選單：新增、傳送與管理"
     - "§e/home list §7- §b開啟住家列表並傳送"
     - "§e/home edit §7- §b開啟住家編輯列表"
     - "§e/home set [名稱] §7- §b在目前位置設定住家；不寫名稱會開啟表單"
@@ -116,8 +119,8 @@ help:
     - "§e/portal point §7[set|delete <名稱> [類型]] §7- §b公共傳送點：不寫參數開管理視窗；delete 限建立者或 OP（tokaPortal.points.manage）"
     - "§e/portal legacy list [頁] | claim <名稱> <玩家> §7- §b舊名稱住家與傳送點：列出，或全部交給指定玩家（OP）"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|欄位> §7- §bPlan 展示設定（tokaPortal.admin）"
-    - "§e/portal server §7- §b跨伺服器目的地（尚未提供）"
     - "§e/portal reload §7- §b重新讀取設定、語系與資料（tokaPortal.admin）"
+    - "§e/tps [ID 或名稱] | /tps <位址> <連接埠> §7- §b切換伺服器；不填參數開啟列表"
     - "§e/portal help [頁] §7- §b指令總覽，分頁顯示"
   spawn:
     - "§6=== §f§l/spawn 說明§r §6==="
@@ -146,6 +149,9 @@ help:
     - "§6=== §f§l/dnd 說明§r §6==="
     - "§e/dnd [on|off] §7- §b勿擾：開啟時別人無法向你發傳送請求；不寫參數切換開關"
     - "§e/dnd help §7- §b顯示這份說明"
+  tps:
+    - "§e/tps [ID 或名稱] | /tps <位址> <連接埠> §7- §b切換伺服器；不填參數開啟列表"
+    - "§e/tps help"
   tph:
     - "§6=== §f§l/tph 說明§r §6==="
     - "§e/tph <住家名稱> §7- §b傳送到自己的指定住家"
@@ -341,7 +347,6 @@ msg:
     arrived: "§7[傳送]§r §b已傳送至傳送點 §a${0} §b( ${1} §b)"
     usage: "§7[傳送]§r §7/portal point <set|delete> <名稱> [類型]"
   portal:
-    serverUnavailable: "§7[傳送]§r §e尚未提供跨伺服器目的地管理功能。"
     reloaded: "§7[傳送]§r §a已重新載入設定、語系與資料。"
   world:
     # ${0}=世界名稱
@@ -561,9 +566,31 @@ status:
     back: "前次傳送位置"
 
 plan:
+  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|欄位...>'
   noPermission: '§c沒有管理 Plan 展示的權限。'
   configured: '§aPlan 設定已儲存；/${0} plan status 可查看。'
-  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|欄位...>'
   playerHomes: '住家數量'
   totalHomes: '全服住家數量'
   publicPoints: '全服公開傳送點數量'
+
+homeMenu:
+  usage: "已設定 ${0} / ${1} 個住家。新增住家會記錄送出時的位置。"
+  title: "住家"
+  teleport: "傳送至住家"
+  create: "新增住家"
+  manage: "管理住家"
+
+serverTransfer:
+  destination: "伺服器"
+  host: "位址"
+  port: "連接埠"
+  invalid: "§c位址格式不正確，或連接埠不在 1 至 65535 範圍內。"
+  connecting: "§b正在切換至 ${0}:${1}…"
+  notFound: "§c找不到目的地。使用 /tps 查看列表，或輸入 /tps <位址> <連接埠>。"
+  ambiguous: "§e有多個同名目的地，請使用列表中的 ID。"
+  changed: "§e目的地已變更或無權使用，請重新開啟列表。"
+  badEntry: "跨服目的地設定無效或 ID 重複，已略過：${0}"
+  list:
+    title: "伺服器列表"
+    hint: "選擇目的地。"
+    empty: "目前沒有可用的目的地。"

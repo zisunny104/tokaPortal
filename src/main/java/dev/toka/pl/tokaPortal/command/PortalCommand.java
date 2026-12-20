@@ -25,7 +25,7 @@ public class PortalCommand extends Command {
         super("portal", Main.text("cmd.portal.desc"));
         this.setUsage(Main.text("cmd.portal.usage"));
         this.commandParameters.clear();
-        this.commandParameters.put("actions", new CommandParameter[]{CommandSuggestions.fixed(Main.text("param.action"), true, "TokaPortalAction", "help", "server")});
+        this.commandParameters.put("actions", new CommandParameter[]{CommandSuggestions.fixed(Main.text("param.action"), true, "TokaPortalAction", "help")});
     }
 
     /** Offers only the words the player may use, so the list of an ordinary player stays short. */
@@ -34,7 +34,8 @@ public class PortalCommand extends Command {
         var data = super.generateCustomCommandData(player);
         String action = Main.text("param.action"), manageLabel = Main.text("param.manage");
         boolean manage = player.hasPermission(MANAGE), admin = player.hasPermission(ADMIN), op = player.isOp();
-        var words = new ArrayList<String>(List.of("help", "server"));
+        var words = new ArrayList<String>(List.of("help"));
+        if (!dev.toka.pl.tokaPortal.utils.ServerTransfers.available(player).isEmpty()) words.add("server");
         if (manage) words.add("point");
         if (op) words.add("legacy");
         if (admin) {
@@ -45,6 +46,14 @@ public class PortalCommand extends Command {
         overloads.add(new CommandParameter[]{CommandSuggestions.fixed(action, true, "TokaPortalAction", words.toArray(String[]::new))});
         overloads.add(new CommandParameter[]{CommandSuggestions.fixed(action, false, "TokaPortalHelp", "help"),
                 CommandParameter.newType(Main.text("param.page"), true, CommandParamType.STRING)});
+        var servers = dev.toka.pl.tokaPortal.utils.ServerTransfers.available(player);
+        if (!servers.isEmpty()) {
+            var names = servers.stream().flatMap(d -> java.util.stream.Stream.of(d.id(), d.name().toLowerCase(java.util.Locale.ROOT))).distinct().toList();
+            overloads.add(new CommandParameter[]{CommandSuggestions.fixed(action, false, "TokaPortalServerAction", "server"),
+                    CommandSuggestions.names(Main.text("serverTransfer.destination"), true, "TokaPortalServers", names)});
+            overloads.add(new CommandParameter[]{CommandSuggestions.fixed(action, false, "TokaPortalServerAction", "server"),
+                    CommandParameter.newType(Main.text("serverTransfer.destination"), true, CommandParamType.STRING)});
+        }
         if (manage) {
             var point = CommandSuggestions.fixed(action, false, "TokaPortalPointAction", CommandAction.POINT.word);
             overloads.add(new CommandParameter[]{point, CommandSuggestions.fixed(manageLabel, false, "TokaPortalPointManage", CommandAction.SET.word),
@@ -183,7 +192,7 @@ public class PortalCommand extends Command {
                     }
 
                     case "server": {
-                        player.sendMessage(Main.text("msg.portal.serverUnavailable"));
+                        new TpsCommand().execute(player, "tps", java.util.Arrays.copyOfRange(args, 1, args.length));
                         break;
                     }
 

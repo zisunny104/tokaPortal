@@ -19,9 +19,20 @@ import static dev.toka.pl.tokaPortal.utils.Portal.delHome;
 import static dev.toka.pl.tokaPortal.utils.Portal.setHome;
 import static dev.toka.pl.tokaPortal.utils.Portal.toPoint;
 
-/** The windows of the homes: the list to teleport, the list to edit, the actions of one home and the confirmation of a delete. */
+/** Home navigation, teleport destinations and management. */
 public final class HomeWindows {
     private HomeWindows() {
+    }
+
+    public static void open(Player player) {
+        if (!HomeRules.require(player)) return;
+        int held = getProvider().getHomePointsByCreator(player).length;
+        Menu menu = new Menu(Main.text("homeMenu.title"), Main.text("homeMenu.usage", held, HomeRules.limit(player)))
+                .button(Main.text("ui.button.back"), PortalWindow::sendPortalMainWindow);
+        if (held > 0) menu.button(Main.text("homeMenu.teleport"), HomeWindows::sendList);
+        if (held < HomeRules.limit(player)) menu.button(Main.text("homeMenu.create"), HomeWindows::sendSet);
+        if (held > 0) menu.button(Main.text("homeMenu.manage"), HomeWindows::sendEditList);
+        menu.show(player);
     }
 
     private static List<ListMenu.Item> items(Player player, String icon, Function<HomePoint, java.util.function.Consumer<Player>> action) {
@@ -32,17 +43,21 @@ public final class HomeWindows {
         return items;
     }
 
-    /** The homes of the player to teleport to; back goes to the portal menu. */
+    private static void teleport(Player player, String name) {
+        if (HomeRules.require(player)) toPoint(getProvider().getHomePoint(player.getUniqueId(), name), player);
+    }
+
+    /** The homes of the player to teleport to. */
     public static void sendList(Player player) {
         if (!HomeRules.require(player)) return;
         PortalWindow.list("ui.home.list", items(player, PortalWindow.icon(PortalWindow.ICON_HOME),
-                home -> p -> toPoint(getProvider().getHomePoint(p.getUniqueId(), home.getName()), p)), PortalWindow::sendPortalMainWindow).show(player);
+                home -> p -> teleport(p, home.getName())), HomeWindows::open).show(player);
     }
 
-    /** The homes of the player to edit; back goes to the list to teleport. */
+    /** The homes of the player to edit. */
     public static void sendEditList(Player player) {
         if (!HomeRules.require(player)) return;
-        PortalWindow.list("ui.home.editList", items(player, PortalWindow.icon(PortalWindow.ICON_EDIT), home -> p -> sendEdit(p, home.getName())), HomeWindows::sendList).show(player);
+        PortalWindow.list("ui.home.editList", items(player, PortalWindow.icon(PortalWindow.ICON_EDIT), home -> p -> sendEdit(p, home.getName())), HomeWindows::open).show(player);
     }
 
     /** Asks for a home name and shows the player's current usage and limit. */
@@ -51,7 +66,10 @@ public final class HomeWindows {
         var at = player.getLocation();
         int held = getProvider() == null ? 0 : getProvider().getHomePointsByCreator(player).length;
         String here = Main.text("ui.home.set.here", at.getLevel().getName(), grouped(at.getFloorX()), grouped(at.getFloorY()), grouped(at.getFloorZ()), grouped(held), grouped(HomeRules.limit(player)));
-        Prompt.show(player, Main.text("ui.home.set.title"), here, Main.text("ui.home.set.input"), Main.text("ui.home.set.placeholder"), (p, name) -> setHome(p, name));
+        Prompt.show(player, Main.text("ui.home.set.title"), here, Main.text("ui.home.set.input"), Main.text("ui.home.set.placeholder"), (p, name) -> {
+            setHome(p, name);
+            open(p);
+        }, HomeWindows::open);
     }
 
     private static String grouped(int number) {
@@ -63,7 +81,7 @@ public final class HomeWindows {
         if (!HomeRules.require(player)) return;
         new Menu(Main.text("ui.home.edit.title", name), "")
                 .button(Main.text("ui.home.edit.back"), HomeWindows::sendEditList)
-                .button(Main.text("ui.home.edit.go"), PortalWindow.icon(PortalWindow.ICON_HOME), p -> toPoint(getProvider().getHomePoint(p.getUniqueId(), name), p))
+                .button(Main.text("ui.home.edit.go"), PortalWindow.icon(PortalWindow.ICON_HOME), p -> teleport(p, name))
                 .button(Main.text("ui.home.edit.delete"), PortalWindow.icon("textures/ui/cancel"), p -> sendDelete(p, name))
                 .show(player);
     }

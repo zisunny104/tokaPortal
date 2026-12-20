@@ -74,6 +74,8 @@ public final class PortalWindow {
         List<ListMenu.Item> points = pointItems("point");
         List<ListMenu.Item> shopboxes = pointItems("shopbox");
         Menu menu = new Menu(Main.text("ui.portal.title"), "");
+        if (!ServerTransfers.available(player).isEmpty()) menu.button(Main.text("serverTransfer.list.title"), icon(ICON_POINT), dev.toka.pl.tokaPortal.command.TpsCommand::openList);
+        if (HomeRules.availableTo(player)) menu.button(Main.text("homeMenu.title"), icon(ICON_HOME), dev.toka.pl.tokaPortal.form.home.HomeWindows::open);
         if (Services.has(REGIONS) && !Region.getRegions().isEmpty()) {
             menu.button(Main.text("ui.button.regionList"), icon(ICON_REGION), PortalWindow::sendPortalRegionListWindow);
         }

@@ -48,6 +48,7 @@ public class HomeCommand extends Command {
             return false;
         }
         if (!HomeRules.require(player)) return false;
+        if (args.length == 0) { HomeWindows.open(player); return true; }
         String name = args.length == 2 ? args[1] : null;
         switch (action) {
             case "set" -> {

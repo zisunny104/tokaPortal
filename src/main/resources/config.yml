@@ -82,6 +82,18 @@ dnd:
 # /portal help 總覽每頁顯示幾行（最少 3）。
 help-lines-per-page: 8
 
+# /tps 可用 ID、顯示名稱或直接輸入位址與連接埠。
+# ID 使用 1 至 48 字元，以小寫英數開頭，可含 -、_，不可重複；port 範圍 1 至 65535。
+# permission 可省略；有填時，玩家需同時擁有該權限。
+server-transfers:
+  destinations: []
+  # destinations:
+  #   - id: survival
+  #     name: 生存服
+  #     host: play.example.net
+  #     port: 19132
+  #     permission: tokaportal.server.survival
+
 # 選單視窗的清單（傳送點、商店、區域、領地、玩家）設定。超過一頁會自動分頁，出現上一頁／下一頁按鈕。
 # 每頁顯示幾項的預設值（玩家可以在清單的「搜尋／排序／每頁數量」視窗自己調整，調整後保留到離開伺服器）。
 window-items-per-page: 10

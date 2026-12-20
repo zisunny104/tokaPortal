@@ -5,7 +5,7 @@ name: tokaPortal
 main: dev.toka.pl.tokaPortal.Main
 
 #插件版本
-version: "2.10.9"
+version: "2.10.10"
 
 #核心API版本
 api: ["1.0.11"]
@@ -25,6 +25,14 @@ softdepend: [tokaRegions, tokaLand, tokaDisplay, tokaEconomy, tokaProfiles, Plan
 
 
 permissions:
+  tokaportal.server.use:
+    description: 使用 /tps 切換至列表內的伺服器
+    default: true
+
+  tokaportal.server.direct:
+    description: 使用 /tps 指定位址與連接埠
+    default: op
+
   tokaportal.home.use:
     description: 管理自己的私人住家與回家
     default: true

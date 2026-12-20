@@ -162,6 +162,7 @@ public class Main extends PluginBase implements Listener {
         register("tpcancel", new TpCancelCommand());
         register("dnd", new DndCommand());
         register("tph", new TphCommand());
+        register("tps", new TpsCommand());
         register("tpl", new TplCommand());
         register("tpp", new TppCommand());
         register("tpw", new TpwCommand());
@@ -183,6 +184,7 @@ public class Main extends PluginBase implements Listener {
         saveDefaultConfig();
         reloadConfig();
         if (messages != null) messages.language(getConfig().getString("language", "zh-TW"));
+        dev.toka.pl.tokaPortal.utils.ServerTransfers.reload();
         drainWrites();
         if (publicPoints != null) { try {publicPoints.close();} catch(java.io.IOException e){getLogger().error(text("log.points.closeFailed"),e);} publicPoints=null;}
         if (provider != null) { provider.close(false); provider = null; }
