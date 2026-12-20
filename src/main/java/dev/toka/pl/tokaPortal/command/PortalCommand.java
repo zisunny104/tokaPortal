@@ -25,7 +25,7 @@ public class PortalCommand extends Command {
         super("portal", Main.text("cmd.portal.desc"));
         this.setUsage(Main.text("cmd.portal.usage"));
         this.commandParameters.clear();
-        this.commandParameters.put("actions", new CommandParameter[]{CommandSuggestions.fixed(Main.text("param.action"), true, "TokaPortalAction", "help")});
+        this.commandParameters.put("actions", new CommandParameter[]{CommandSuggestions.fixed(Main.text("param.action"), true, "TokaPortalAction", "help", "menu")});
     }
 
     /** Offers only the words the player may use, so the list of an ordinary player stays short. */
@@ -34,7 +34,7 @@ public class PortalCommand extends Command {
         var data = super.generateCustomCommandData(player);
         String action = Main.text("param.action"), manageLabel = Main.text("param.manage");
         boolean manage = player.hasPermission(MANAGE), admin = player.hasPermission(ADMIN), op = player.isOp();
-        var words = new ArrayList<String>(List.of("help"));
+        var words = new ArrayList<String>(List.of("help", "menu"));
         if (!dev.toka.pl.tokaPortal.utils.ServerTransfers.available(player).isEmpty()) words.add("server");
         if (manage) words.add("point");
         if (op) words.add("legacy");
@@ -164,10 +164,22 @@ public class PortalCommand extends Command {
 
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
+        if (args.length == 0) {
+            sender.sendMessage(Main.text("entry.description"));
+            if (sender instanceof cn.nukkit.Player && (true)) sender.sendMessage(Main.text("entry.menu"));
+            sender.sendMessage(Main.text("entry.help"));
+            return true;
+        }
         if(Main.getInstance().planCommand(sender,args))return true;
         if (args.length > 0 && args[0].equalsIgnoreCase("help")) { dev.toka.pl.tokaPortal.utils.HelpOverview.send(sender, args); return true; }
         if (args.length > 0 && args[0].equalsIgnoreCase("legacy")) { legacy(sender, args); return true; }
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) { reload(sender); return true; }
+        if (args[0].equalsIgnoreCase("menu")) {
+            if (args.length != 1) { sender.sendMessage(Main.text("entry.help")); return true; }
+            if (sender instanceof Player player) PortalWindow.sendPortalMainWindow(player);
+            else sender.sendMessage(Main.text("err.playerOnly"));
+            return true;
+        }
         if (sender.isPlayer()) {
             Player player = (Player) sender;
             PlayerInfo pli = getPlayerInfo(player);
@@ -197,6 +209,7 @@ public class PortalCommand extends Command {
                     }
 
                     default:
+                        player.sendMessage(Main.text("entry.help"));
                         break;
                 }
             } else {

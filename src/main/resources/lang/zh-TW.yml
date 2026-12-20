@@ -21,7 +21,7 @@ cmd:
     usage: "/next"
   portal:
     desc: "傳送系統指令"
-    usage: "/portal [point [set|delete <名稱> [類型]]|legacy <list [頁]|claim <名稱> <玩家>>|plan <status|mode|fields>|server|reload|help [頁]]"
+    usage: "/portal [menu|point [set|delete <名稱> [類型]]|legacy <list [頁]|claim <名稱> <玩家>>|plan <status|mode|fields>|server|reload|help [頁]]"
   spawn:
     desc: "回到重生點"
     usage: "/spawn"
@@ -115,7 +115,7 @@ help:
       sign: "§e/sign help §7- §b告示牌（傳送牌、狀態牌等）的建立與維護"
   portal:
     - "§6=== §f§l/portal 說明§r §6==="
-    - "§e/portal §7- §b開啟傳送系統選單"
+    - "§e/portal menu §7- §b開啟傳送系統選單"
     - "§e/portal point §7[set|delete <名稱> [類型]] §7- §b公共傳送點：不寫參數開管理視窗；delete 限建立者或 OP（tokaPortal.points.manage）"
     - "§e/portal legacy list [頁] | claim <名稱> <玩家> §7- §b舊名稱住家與傳送點：列出，或全部交給指定玩家（OP）"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|欄位> §7- §bPlan 展示設定（tokaPortal.admin）"
@@ -594,3 +594,10 @@ serverTransfer:
     title: "伺服器列表"
     hint: "選擇目的地。"
     empty: "目前沒有可用的目的地。"
+
+
+entry:
+  description: '伺服器傳送插件，提供玩家互傳、公共傳送點、住家、隨機傳送與跨服傳送。'
+  help: '/portal help 查看指令說明'
+  playerOnly: '只能在遊戲內使用。'
+  menu: '/portal menu 開啟一般視窗'

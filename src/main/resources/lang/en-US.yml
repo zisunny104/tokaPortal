@@ -11,7 +11,7 @@ cmd:
     usage: "/next"
   portal:
     desc: "Teleport commands"
-    usage: "/portal [point [set|delete <name> [type]]|legacy <list [page]|claim <name> <player>>|plan <status|mode|fields>|server|reload|help [page]]"
+    usage: "/portal [menu|point [set|delete <name> [type]]|legacy <list [page]|claim <name> <player>>|plan <status|mode|fields>|server|reload|help [page]]"
   spawn:
     desc: "Return to spawn"
     usage: "/spawn"
@@ -98,7 +98,7 @@ help:
       sign: "§e/sign help §7- §bCreating and maintaining signs (teleport, status and more)"
   portal:
     - "§6=== §f§l/portal help§r §6==="
-    - "§e/portal §7- §bOpen the teleport menu"
+    - "§e/portal menu §7- §bOpen the teleport menu"
     - "§e/portal point §7[set|delete <name> [type]] §7- §bPublic warps: no argument opens management; delete is for the creator or OP (tokaPortal.points.manage)"
     - "§e/portal legacy list [page] | claim <name> <player> §7- §bOld name homes and warps: list them, or give all to a player (OP)"
     - "§e/portal plan status | mode <auto|enable|disable> | fields <all|none|field> §7- §bPlan display settings (tokaPortal.admin)"
@@ -483,3 +483,10 @@ serverTransfer:
     title: "Servers"
     hint: "Select a destination."
     empty: "No destinations available."
+
+
+entry:
+  description: 'Server teleportation, public points, homes, random teleportation and server transfers.'
+  help: '/portal help View commands'
+  playerOnly: 'This command is only available in game.'
+  menu: '/portal menu Open player menu'
