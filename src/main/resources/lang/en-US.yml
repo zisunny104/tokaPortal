@@ -498,10 +498,11 @@ signType:
     guide: "Line 1 tpp, line 2 the point name, lines 3 and 4 empty.\nA click teleports there."
   tps:
     name: "Server transfer"
-    guide: "Line 1 tps, line 2 the destination ID (server-transfers.destinations in config.yml), lines 3 and 4 blank. Click the sign to move to that server."
+    guide: "Line 1 tps, line 2 the server address (or a destination ID from config.yml), line 3 the port (19132 when blank), line 4 blank.\nThe sign shows the name, players and latency; click to move there."
   tpl:
     name: "Land teleport"
     guide: "Line 1 tpl, line 2 the claim UUID (see /land list), lines 3 and 4 empty.\nA click teleports to the claim."
 signFace:
+  offline: "§cOffline"
   title: "§r§a[Teleport]§r"
   click: "§bClick to teleport"

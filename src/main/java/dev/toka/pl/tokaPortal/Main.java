@@ -92,6 +92,7 @@ public class Main extends PluginBase implements Listener {
 
     @Override
     public void onDisable() {
+        dev.toka.pl.tokaPortal.utils.ServerPing.stop();
         // The commands were put into the map by hand, so the server does not remove them when the plugin goes.
         var map = getServer().getCommandMap();
         for (var command : commands.values()) {

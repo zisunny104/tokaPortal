@@ -9,6 +9,8 @@ import com.google.gson.JsonParser;
 import dev.toka.pl.tokaPortal.Main;
 import dev.toka.pl.tokaPortal.command.TpsCommand;
 import dev.toka.pl.tokaPortal.utils.Portal;
+import dev.toka.pl.tokaPortal.utils.ServerAddress;
+import dev.toka.pl.tokaPortal.utils.ServerPing;
 import dev.toka.pl.tokaPortal.utils.ServerTransfers;
 
 import java.lang.reflect.Method;
@@ -18,7 +20,7 @@ import java.util.function.Function;
 
 /**
  * The teleport signs of tokaSigns, reached by reflection: region (tpr), public point (tpp), another server (tps) and,
- * with tokaLand, land claim (tpl). The sign holds the name, the destination ID or the claim ID; tokaSigns creates,
+ * with tokaLand, land claim (tpl). The sign holds the name, the server address or destination ID, or the claim ID; tokaSigns creates,
  * protects and repairs the signs.
  */
 public final class SignLink {
@@ -49,12 +51,10 @@ public final class SignLink {
                 Portal.toPoint(code, player);
                 return true;
             });
-            offer(SERVER, this::serverDisplay, (player, code) -> {
-                var found = ServerTransfers.matches(ServerTransfers.available(player), code);
-                if (found.size() != 1) return false;
-                TpsCommand.transfer(player, found.getFirst());
-                return true;
-            });
+            offer(SERVER, this::serverDisplay, this::transfer);
+            // The port is on line 3; players and latency change, so the face is drawn again and again.
+            api.getMethod("registerCodeLines", String.class, int.class).invoke(null, SERVER, 2);
+            api.getMethod("registerLive", String.class).invoke(null, SERVER);
             if (enabled("tokaLand") != null) offer(LAND, this::landDisplay, Portal::toLandClaim);
         } catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
             plugin.getLogger().warning("tokaSigns: " + error);
@@ -154,10 +154,33 @@ public final class SignLink {
         return face(info, info);
     }
 
-    /** The destination as configured; who may use it is checked at the click. */
-    private String[] serverDisplay(String id) {
-        var found = ServerTransfers.configured(id);
-        return found == null ? null : face("§b" + found.name(), "§e-");
+    /**
+     * A configured destination under its own name, or an address under the name the server gives itself; then how many
+     * play there and how long it takes to answer. Who may use it is checked at the click.
+     */
+    private String[] serverDisplay(String code) {
+        var found = ServerTransfers.configured(code);
+        ServerAddress address = found == null ? ServerAddress.parse(code) : new ServerAddress(found.host(), found.port());
+        if (address == null) return null;
+        var status = ServerPing.get(address.host(), address.port());
+        String name = found != null ? found.name() : status != null && status.up() && !status.name().isEmpty() ? status.name() : address.host();
+        String state = status == null ? "§7..." : !status.up() ? Main.text("signFace.offline")
+                : "§e" + status.online() + "/" + status.max() + " §7" + status.millis() + "ms";
+        return face("§b" + name, state);
+    }
+
+    private boolean transfer(Player player, String code) {
+        if (ServerTransfers.configured(code) != null) {
+            var found = ServerTransfers.matches(ServerTransfers.available(player), code);
+            if (found.size() != 1) return false;
+            TpsCommand.transfer(player, found.getFirst());
+            return true;
+        }
+        ServerAddress address = ServerAddress.parse(code);
+        if (address == null || !player.hasPermission(TpsCommand.PERMISSION)) return false;
+        player.sendMessage(Main.text("serverTransfer.connecting", address.host(), address.port()));
+        player.transfer(address.host(), address.port());
+        return true;
     }
 
     private String[] landDisplay(String claimId) {

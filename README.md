@@ -206,7 +206,7 @@ homes:
 | tokaDiscordLink | 傳送紀錄送到 Discord |
 | tokaDisplay | 頂端倒數條、冷卻血條 |
 | tokaEconomy | 舊資料的名稱對應玩家 |
-| tokaSigns | `tpr`、`tpp`、`tps`、`tpl` 傳送告示牌（由本插件註冊類型與牌面）；`tps` 牌第二行寫跨伺服器目的地 ID，點擊者需有 `tokaportal.server.use` 與該目的地的權限 |
+| tokaSigns | `tpr`、`tpp`、`tps`、`tpl` 傳送告示牌（由本插件註冊類型與牌面）；`tps` 牌第二行寫伺服器位址（第三行埠號，留空 19132）或 `server-transfers.destinations` 的目的地 ID，牌面顯示名稱、人數與延遲（約 15 秒更新，太長的名稱跑馬），點擊者需有 `tokaportal.server.use`，目的地另有權限時也需具備 |
 | tokaLand | 領地傳送 |
 | tokaProfiles | 城市通、舊資料的名稱對應玩家 |
 | tokaRegions | 區域傳送、住家指定區域模式 |
