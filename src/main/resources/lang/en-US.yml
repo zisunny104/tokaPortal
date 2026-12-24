@@ -488,5 +488,17 @@ serverTransfer:
 entry:
   description: 'Server teleportation, public points, homes, random teleportation and server transfers.'
   help: '/portal help View commands'
-  playerOnly: 'This command is only available in game.'
   menu: '/portal menu Open player menu'
+signType:
+  tpr:
+    name: "Region teleport"
+    guide: "Line 1 tpr, line 2 the region code, lines 3 and 4 empty.\nA click teleports to the region."
+  tpp:
+    name: "Public point"
+    guide: "Line 1 tpp, line 2 the point name, lines 3 and 4 empty.\nA click teleports there."
+  tpl:
+    name: "Land teleport"
+    guide: "Line 1 tpl, line 2 the claim UUID (see /land list), lines 3 and 4 empty.\nA click teleports to the claim."
+signFace:
+  title: "§r§a[Teleport]§r"
+  click: "§bClick to teleport"

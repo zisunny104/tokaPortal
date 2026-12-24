@@ -31,6 +31,8 @@ public class Main extends PluginBase implements Listener {
     private dev.toka.pl.tokaPortal.wild.WildService wildService;
     public dev.toka.pl.tokaPortal.wild.WildService getWildService(){return wildService;}
 
+    private dev.toka.pl.tokaPortal.integration.SignLink signs;
+
     public static Main getInstance() {
         return instance;
     }
@@ -76,6 +78,9 @@ public class Main extends PluginBase implements Listener {
         getServer().getScheduler().scheduleRepeatingTask(this,()->wildService.render(),20);
         this.registerEvents();
         this.registerCommandMap();
+        signs = new dev.toka.pl.tokaPortal.integration.SignLink(this);
+        getServer().getPluginManager().registerEvents(signs.listener(), this);
+        signs.register();
         dev.toka.pl.tokaPortal.tpa.TpaFlow.start(this);
         getServer().getScheduler().scheduleRepeatingTask(this, () -> {
             if (planSettings != null && planSettings.enabled() && (planTicks += 20) >= planSettings.refreshTicks()) {
@@ -94,6 +99,7 @@ public class Main extends PluginBase implements Listener {
             command.unregister(map);
         }
         commands.clear();
+        if (signs != null) signs.unregister();
         dev.toka.pl.tokaPortal.form.FormListener.clear();
         dev.toka.pl.tokaPortal.tpa.TpaFlow.shutdown();
         CommandSuggestionUpdater.reset();
@@ -185,6 +191,7 @@ public class Main extends PluginBase implements Listener {
         reloadConfig();
         if (messages != null) messages.language(getConfig().getString("language", "zh-TW"));
         dev.toka.pl.tokaPortal.utils.ServerTransfers.reload();
+        if (signs != null) signs.register();
         drainWrites();
         if (publicPoints != null) { try {publicPoints.close();} catch(java.io.IOException e){getLogger().error(text("log.points.closeFailed"),e);} publicPoints=null;}
         if (provider != null) { provider.close(false); provider = null; }

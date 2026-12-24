@@ -599,5 +599,17 @@ serverTransfer:
 entry:
   description: '伺服器傳送插件，提供玩家互傳、公共傳送點、住家、隨機傳送與跨服傳送。'
   help: '/portal help 查看指令說明'
-  playerOnly: '只能在遊戲內使用。'
   menu: '/portal menu 開啟一般視窗'
+signType:
+  tpr:
+    name: "區域傳送"
+    guide: "牌子第一行寫 tpr，第二行寫區域代碼，第三、四行留空。\n點一下傳送到該區域。"
+  tpp:
+    name: "公共傳送點"
+    guide: "牌子第一行寫 tpp，第二行寫傳送點名稱，第三、四行留空。\n點一下傳送。"
+  tpl:
+    name: "領地傳送"
+    guide: "牌子第一行寫 tpl，第二行寫領地 UUID（/land list 查詢），第三、四行留空。\n點一下傳送到該領地。"
+signFace:
+  title: "§r§a⦋傳送⦌§r"
+  click: "§b點擊傳送"
