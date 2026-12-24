@@ -38,6 +38,11 @@ public final class ServerTransfers {
                 id -> Main.getInstance().getLogger().warning(Main.text("serverTransfer.badEntry", id)));
     }
 
+    /** The destination with this ID, whoever may use it; null when there is none. */
+    public static Destination configured(String id) {
+        return destinations.stream().filter(d -> d.id().equalsIgnoreCase(id)).findFirst().orElse(null);
+    }
+
     public static List<Destination> available(Player player) {
         if (!player.hasPermission(TpsCommand.PERMISSION)) return List.of();
         return destinations.stream().filter(d -> d.permission().isEmpty() || player.hasPermission(d.permission())).toList();

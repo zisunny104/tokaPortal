@@ -71,7 +71,8 @@ public final class TpsCommand extends Command {
         PortalWindow.list("serverTransfer.list", entries, PortalWindow::sendPortalMainWindow).show(player);
     }
 
-    private static void transfer(Player player, ServerTransfers.Destination destination) {
+    /** For the list and the signs: transfers only to a destination the player may use now. */
+    public static void transfer(Player player, ServerTransfers.Destination destination) {
         if (!ServerTransfers.available(player).contains(destination)) { player.sendMessage(Main.text("serverTransfer.changed")); return; }
         player.sendMessage(Main.text("serverTransfer.connecting", destination.name(), destination.port()));
         player.transfer(destination.host(), destination.port());

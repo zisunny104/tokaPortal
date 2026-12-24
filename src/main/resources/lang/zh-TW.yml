@@ -607,6 +607,9 @@ signType:
   tpp:
     name: "公共傳送點"
     guide: "牌子第一行寫 tpp，第二行寫傳送點名稱，第三、四行留空。\n點一下傳送。"
+  tps:
+    name: "跨伺服器傳送"
+    guide: "牌子第一行寫 tps，第二行寫目的地 ID（config.yml 的 server-transfers.destinations），第三、四行留空。\n點一下傳送到該伺服器。"
   tpl:
     name: "領地傳送"
     guide: "牌子第一行寫 tpl，第二行寫領地 UUID（/land list 查詢），第三、四行留空。\n點一下傳送到該領地。"

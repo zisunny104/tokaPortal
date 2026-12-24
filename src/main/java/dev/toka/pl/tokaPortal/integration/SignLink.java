@@ -7,7 +7,9 @@ import cn.nukkit.plugin.Plugin;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.toka.pl.tokaPortal.Main;
+import dev.toka.pl.tokaPortal.command.TpsCommand;
 import dev.toka.pl.tokaPortal.utils.Portal;
+import dev.toka.pl.tokaPortal.utils.ServerTransfers;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -15,11 +17,12 @@ import java.util.function.BiPredicate;
 import java.util.function.Function;
 
 /**
- * The teleport signs of tokaSigns, reached by reflection: region (tpr), public point (tpp) and, with tokaLand, land
- * claim (tpl). The sign holds the name or the claim ID; tokaSigns creates, protects and repairs the signs.
+ * The teleport signs of tokaSigns, reached by reflection: region (tpr), public point (tpp), another server (tps) and,
+ * with tokaLand, land claim (tpl). The sign holds the name, the destination ID or the claim ID; tokaSigns creates,
+ * protects and repairs the signs.
  */
 public final class SignLink {
-    private static final String REGION = "tpr", POINT = "tpp", LAND = "tpl";
+    private static final String REGION = "tpr", POINT = "tpp", SERVER = "tps", LAND = "tpl";
     private final Main plugin;
     private final java.util.Set<String> linked = new java.util.HashSet<>();
     private Class<?> api;
@@ -46,6 +49,12 @@ public final class SignLink {
                 Portal.toPoint(code, player);
                 return true;
             });
+            offer(SERVER, this::serverDisplay, (player, code) -> {
+                var found = ServerTransfers.matches(ServerTransfers.available(player), code);
+                if (found.size() != 1) return false;
+                TpsCommand.transfer(player, found.getFirst());
+                return true;
+            });
             if (enabled("tokaLand") != null) offer(LAND, this::landDisplay, Portal::toLandClaim);
         } catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
             plugin.getLogger().warning("tokaSigns: " + error);
@@ -58,7 +67,7 @@ public final class SignLink {
         linked.clear();
         if (main == null || enabled("tokaSigns") == null) return;
         try {
-            for (String word : new String[]{REGION, POINT, LAND})
+            for (String word : new String[]{REGION, POINT, SERVER, LAND})
                 main.getMethod("unregisterType", Plugin.class, String.class).invoke(null, plugin, word);
         } catch (ReflectiveOperationException | LinkageError | RuntimeException ignored) {
             // tokaSigns drops the types of a disabled plugin itself.
@@ -143,6 +152,12 @@ public final class SignLink {
         if (point == null) return null;
         String info = "§f" + (point.has("info") && !point.get("info").isJsonNull() ? point.get("info").getAsString() : "");
         return face(info, info);
+    }
+
+    /** The destination as configured; who may use it is checked at the click. */
+    private String[] serverDisplay(String id) {
+        var found = ServerTransfers.configured(id);
+        return found == null ? null : face("§b" + found.name(), "§e-");
     }
 
     private String[] landDisplay(String claimId) {
