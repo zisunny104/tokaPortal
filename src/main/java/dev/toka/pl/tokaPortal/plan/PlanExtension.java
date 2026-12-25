@@ -3,6 +3,8 @@ import com.djrapitops.plan.capability.CapabilityService;
 import com.djrapitops.plan.extension.*;
 import com.djrapitops.plan.extension.annotation.*;
 import com.djrapitops.plan.extension.builder.ExtensionDataBuilder;
+import com.djrapitops.plan.extension.icon.Color;
+import com.djrapitops.plan.extension.icon.Family;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -32,13 +34,13 @@ public final class PlanExtension implements DataExtension, AutoCloseable {
     }
     @DataBuilderProvider public ExtensionDataBuilder player(UUID id) {
         PlanSnapshot value=snapshot();ExtensionDataBuilder b=newExtensionDataBuilder();
-        if(settings.homes()) b.addValue(Long.class,b.valueBuilder(text.apply("plan.playerHomes")).buildNumber(value.homes().getOrDefault(id,0L)));
+        if(settings.homes()) b.addValue(Long.class,b.valueBuilder(text.apply("plan.playerHomes")).icon("house",Family.SOLID,Color.GREEN).priority(100).showInPlayerTable().buildNumber(value.homes().getOrDefault(id,0L)));
         return b;
     }
     @DataBuilderProvider public ExtensionDataBuilder server() {
         PlanSnapshot value=snapshot();ExtensionDataBuilder b=newExtensionDataBuilder();
-        if(settings.homes())b.addValue(Long.class,b.valueBuilder(text.apply("plan.totalHomes")).buildNumber(value.totalHomes()));
-        if(settings.publicPoints())b.addValue(Long.class,b.valueBuilder(text.apply("plan.publicPoints")).buildNumber(value.publicPoints()));
+        if(settings.homes())b.addValue(Long.class,b.valueBuilder(text.apply("plan.totalHomes")).icon("house",Family.SOLID,Color.GREEN).priority(100).buildNumber(value.totalHomes()));
+        if(settings.publicPoints())b.addValue(Long.class,b.valueBuilder(text.apply("plan.publicPoints")).icon("location-dot",Family.SOLID,Color.BLUE).priority(90).buildNumber(value.publicPoints()));
         return b;
     }
     @Override public void close(){active=false;if(registered!=null){registered.unregister(this);registered=null;}}
