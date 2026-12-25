@@ -204,6 +204,15 @@ homes:
 
 `tps` 牌顯示伺服器名稱、人數與延遲，約 15 秒更新一次；名稱太長時捲動，沒有回應時顯示離線。寫目的地 ID 時顯示設定裡的名稱。點擊者需有 `tokaportal.server.use`，目的地另設權限時也需具備；直接寫位址不需要 `tokaportal.server.direct`。
 
+## NPC 按鈕
+
+有 tokaNPC 時，角色包的按鈕可使用以下動作；沒有 tokaNPC 時不受影響。傳送一樣觸發 `PlayerPortalEvent`，可被其他插件取消。
+
+| 動作 | 參數 | 作用 |
+| --- | --- | --- |
+| `portal.point` | `point`（傳送點名稱） | 傳送到公共傳送點 |
+| `portal.region` | `region`（區域代碼） | 傳送到區域的傳送點，需 tokaRegions |
+
 ## 依賴
 
 ### 必要
@@ -219,6 +228,7 @@ homes:
 | tokaDiscordLink | 傳送紀錄送到 Discord |
 | tokaDisplay | 頂端倒數條、冷卻血條 |
 | tokaEconomy | 舊資料的名稱對應玩家 |
+| tokaNPC | NPC 按鈕傳送到公共傳送點與區域 |
 | tokaSigns | `tpr`、`tpp`、`tps`、`tpl` 傳送告示牌（由本插件註冊類型與牌面）；`tps` 牌第二行寫伺服器位址（第三行埠號，留空 19132）或 `server-transfers.destinations` 的目的地 ID，牌面顯示名稱、人數與延遲（約 15 秒更新，太長的名稱跑馬），點擊者需有 `tokaportal.server.use`，目的地另有權限時也需具備 |
 | tokaLand | 領地傳送 |
 | tokaProfiles | 城市通、舊資料的名稱對應玩家 |

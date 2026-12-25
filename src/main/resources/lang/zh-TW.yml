@@ -617,3 +617,13 @@ signFace:
   offline: "§c離線"
   title: "§r§a⦋傳送⦌§r"
   click: "§b點擊傳送"
+npc:
+  point:
+    name: "前往傳送點"
+    text: "傳送到公共傳送點（參數 point）"
+    unknown: "沒有這個傳送點：${0}"
+  region:
+    name: "前往區域"
+    text: "傳送到區域的傳送點（參數 region）"
+    unknown: "沒有這個區域：${0}"
+    noTeleport: "這個區域沒有傳送點：${0}"

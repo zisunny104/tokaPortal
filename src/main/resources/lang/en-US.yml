@@ -506,3 +506,13 @@ signFace:
   offline: "§cOffline"
   title: "§r§a[Teleport]§r"
   click: "§bClick to teleport"
+npc:
+  point:
+    name: "Go to a point"
+    text: "Teleports to a public point (argument point)"
+    unknown: "No such teleport point: ${0}"
+  region:
+    name: "Go to a region"
+    text: "Teleports to the teleport point of a region (argument region)"
+    unknown: "No such region: ${0}"
+    noTeleport: "This region has no teleport point: ${0}"

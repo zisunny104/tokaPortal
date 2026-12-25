@@ -81,6 +81,9 @@ public class Main extends PluginBase implements Listener {
         signs = new dev.toka.pl.tokaPortal.integration.SignLink(this);
         getServer().getPluginManager().registerEvents(signs.listener(), this);
         signs.register();
+        var npcs = new dev.toka.pl.tokaPortal.integration.NpcLink(this);
+        getServer().getPluginManager().registerEvents(npcs, this);
+        npcs.register();
         dev.toka.pl.tokaPortal.tpa.TpaFlow.start(this);
         getServer().getScheduler().scheduleRepeatingTask(this, () -> {
             if (planSettings != null && planSettings.enabled() && (planTicks += 20) >= planSettings.refreshTicks()) {
