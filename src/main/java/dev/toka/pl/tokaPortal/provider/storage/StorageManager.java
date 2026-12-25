@@ -13,7 +13,7 @@ import java.util.Objects;
 
 /**
  * Opens the storage of the homes. The homes are always kept by tokaStorage, in the folder of the plugin under
- * storage/<backend>/. The first backend that is used is written to storage/active-backend.txt, so that changing the
+ * storage/&lt;backend&gt;/. The first backend that is used is written to storage/active-backend.txt, so that changing the
  * config by mistake does not start with an empty store.
  */
 public final class StorageManager {

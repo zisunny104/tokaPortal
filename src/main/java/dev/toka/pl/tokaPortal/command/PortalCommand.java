@@ -225,7 +225,7 @@ public class PortalCommand extends Command {
     /** 住家或傳送點的 legacy 名稱群組，供清單合併顯示。 */
     private record LegacyLine(String name, int count, boolean disputed, boolean point) {}
 
-    /** /portal legacy list [頁] | claim <名稱> <玩家>：管理尚未對應 UUID 的舊名稱住家與傳送點（OP，console 可用）。 */
+    /** /portal legacy list [頁] | claim &lt;名稱&gt; &lt;玩家&gt;：管理尚未對應 UUID 的舊名稱住家與傳送點（OP，console 可用）。 */
     private void legacy(CommandSender sender, String[] args) {
         if (!sender.isOp()) { sender.sendMessage(Main.text("err.noPermission")); return; }
         var provider = Main.getProvider();
