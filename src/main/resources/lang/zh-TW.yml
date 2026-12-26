@@ -202,7 +202,7 @@ err:
   playerOnly: "§7[傳送]§r §c請在遊戲內使用此指令"
   noPermission: "§7[傳送]§r §c權限不足"
 
-  # ${0}=功能代碼（PLAYERS、REGIONS、LAND、CITY_PASS）
+  # ${0}=功能代碼（REGIONS、CITY_PASS）
   featureOff: "§7[傳送]§r §c此功能暫時不可用：缺少 §a${0}§c。"
   worldNotLoaded: "§7[傳送]§r §c目的地世界尚未載入，無法傳送。"
   # ${0} = 區域名稱
@@ -553,12 +553,6 @@ log:
 # 狀態字與預設名稱
 # ---------------------------------------------------------------
 status:
-  # 總覽中「缺少哪個功能」的名稱
-  feature:
-    PLAYERS: "玩家資料"
-    REGIONS: "區域"
-    LAND: "領地"
-    CITY_PASS: "城市通"
   here: "目前位置"
   pointDefault: "傳送點"
   history:

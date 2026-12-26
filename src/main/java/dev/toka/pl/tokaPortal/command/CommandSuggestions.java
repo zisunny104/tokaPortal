@@ -44,11 +44,6 @@ final class CommandSuggestions {
         return new ArrayList<>(names);
     }
 
-    static List<String> playerNames(Player player) {
-        return Server.getInstance().getOnlinePlayers().values().stream()
-                .filter(other -> other != player).map(Player::getName).sorted().toList();
-    }
-
     static List<String> homeNames(Player player) {
         if (Main.getProvider() == null) return List.of();
         return Arrays.stream(Main.getProvider().getHomePointsByCreator(player))

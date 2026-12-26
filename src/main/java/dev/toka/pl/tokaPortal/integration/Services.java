@@ -16,7 +16,7 @@ import java.util.*;
  * permission node; regions come from tokaRegions and the city pass from tokaProfiles, reflectively, so none of them is linked into this JAR.
  */
 public final class Services {
-    public enum Feature { PLAYERS, REGIONS, CITY_PASS }
+    public enum Feature { REGIONS, CITY_PASS }
 
     public static final String ADMIN = "toka.identity.admin", SPONSOR = "toka.identity.sponsor";
     /** Silent teleport (no notice, invisible after) and forced teleport (the target may stop it) of /tpa. */
@@ -31,7 +31,6 @@ public final class Services {
 
     public static boolean has(Feature feature) {
         return switch (feature) {
-            case PLAYERS -> true;
             case REGIONS -> running("tokaRegions") != null;
             case CITY_PASS -> running("tokaProfiles") != null;
         };
@@ -60,7 +59,6 @@ public final class Services {
         public String getName() { return player.getName(); }
         public String getNameTag() { return player.getNameTag(); }
         public void sendText(String text) { player.sendMessage(text); }
-        public boolean isTopQuanXian() { return player.isOp() || player.hasPermission(ADMIN); }
         /** How /tpa treats this player: the administrator identity and operators teleport silently, the sponsor identity forced; both can also be granted by node. */
         public dev.toka.pl.tokaPortal.tpa.TpaRules.Tier tpaTier() {
             return dev.toka.pl.tokaPortal.tpa.TpaRules.tier(

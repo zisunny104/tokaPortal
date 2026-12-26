@@ -166,14 +166,14 @@ public class PortalCommand extends Command {
     public boolean execute(CommandSender sender, String label, String[] args) {
         if (args.length == 0) {
             sender.sendMessage(Main.text("entry.description"));
-            if (sender instanceof cn.nukkit.Player && (true)) sender.sendMessage(Main.text("entry.menu"));
+            if (sender instanceof Player) sender.sendMessage(Main.text("entry.menu"));
             sender.sendMessage(Main.text("entry.help"));
             return true;
         }
         if(Main.getInstance().planCommand(sender,args))return true;
-        if (args.length > 0 && args[0].equalsIgnoreCase("help")) { dev.toka.pl.tokaPortal.utils.HelpOverview.send(sender, args); return true; }
-        if (args.length > 0 && args[0].equalsIgnoreCase("legacy")) { legacy(sender, args); return true; }
-        if (args.length > 0 && args[0].equalsIgnoreCase("reload")) { reload(sender); return true; }
+        if (args[0].equalsIgnoreCase("help")) { dev.toka.pl.tokaPortal.utils.HelpOverview.send(sender, args); return true; }
+        if (args[0].equalsIgnoreCase("legacy")) { legacy(sender, args); return true; }
+        if (args[0].equalsIgnoreCase("reload")) { reload(sender); return true; }
         if (args[0].equalsIgnoreCase("menu")) {
             if (args.length != 1) { sender.sendMessage(Main.text("entry.help")); return true; }
             if (sender instanceof Player player) PortalWindow.sendPortalMainWindow(player);
@@ -183,37 +183,33 @@ public class PortalCommand extends Command {
         if (sender.isPlayer()) {
             Player player = (Player) sender;
             PlayerInfo pli = getPlayerInfo(player);
-            if (args.length > 0) {
-                switch (CommandAction.POINT.normalize(args[0])) {
-                    case "point": {
-                        if (!player.hasPermission(MANAGE)) { player.sendMessage(Main.text("err.noPermission")); return false; }
-                        if (args.length < 2) { PointWindows.open(player); return true; }
-                        switch (CommandAction.pointOperation(args[1])) {
-                            case "set":
-                                if (args.length > 2) addPoint(player, args[2], args.length > 3 ? args[3] : "point");
-                                else pli.sendText(Main.text("err.point.nameInvalid"));
-                                break;
-                            case "delete":
-                                if (args.length > 2) delPoint(player, args[2]);
-                                else pli.sendText(Main.text("err.point.deleteNameInvalid"));
-                                break;
-                            default:
-                                player.sendMessage(Main.text("msg.point.usage"));
-                        }
-                        break;
+            switch (CommandAction.POINT.normalize(args[0])) {
+                case "point": {
+                    if (!player.hasPermission(MANAGE)) { player.sendMessage(Main.text("err.noPermission")); return false; }
+                    if (args.length < 2) { PointWindows.open(player); return true; }
+                    switch (CommandAction.pointOperation(args[1])) {
+                        case "set":
+                            if (args.length > 2) addPoint(player, args[2], args.length > 3 ? args[3] : "point");
+                            else pli.sendText(Main.text("err.point.nameInvalid"));
+                            break;
+                        case "delete":
+                            if (args.length > 2) delPoint(player, args[2]);
+                            else pli.sendText(Main.text("err.point.deleteNameInvalid"));
+                            break;
+                        default:
+                            player.sendMessage(Main.text("msg.point.usage"));
                     }
-
-                    case "server": {
-                        new TpsCommand().execute(player, "tps", java.util.Arrays.copyOfRange(args, 1, args.length));
-                        break;
-                    }
-
-                    default:
-                        player.sendMessage(Main.text("entry.help"));
-                        break;
+                    break;
                 }
-            } else {
-                PortalWindow.sendPortalMainWindow(player);
+
+                case "server": {
+                    new TpsCommand().execute(player, "tps", java.util.Arrays.copyOfRange(args, 1, args.length));
+                    break;
+                }
+
+                default:
+                    player.sendMessage(Main.text("entry.help"));
+                    break;
             }
             return true;
         } else {

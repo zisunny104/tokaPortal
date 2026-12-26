@@ -22,7 +22,6 @@ public final class teleportPoint {
  public Location getLocation(){var level=Server.getInstance().getLevelByName(row.get("world").getAsString());if(level==null)return null;return new Location(row.get("x").getAsDouble(),row.get("y").getAsDouble(),row.get("z").getAsDouble(),row.get("yaw").getAsDouble(),row.get("pitch").getAsDouble(),level);}
  public static Map<Object,teleportPoint> getPoints(){return Main.getInstance().getPublicPoints().points();}
  public static teleportPoint getPoint(String name){return getPoints().get(name);}
- public static boolean setTeleportPoint(String name,String creator,String type,String info,Location location){return setTeleportPoint(name,creator,null,type,info,location);}
  public static boolean setTeleportPoint(String name,String creator,java.util.UUID owner,String type,String info,Location location){
   JsonObject row=new JsonObject();row.addProperty("name",name);row.addProperty("creator",creator);if(owner!=null)row.addProperty("owner",owner.toString());row.addProperty("type",type);row.addProperty("info",info);row.addProperty("world",location.getLevel().getName());row.addProperty("x",location.x);row.addProperty("y",location.y);row.addProperty("z",location.z);row.addProperty("yaw",location.yaw);row.addProperty("pitch",location.pitch);
   try{return Main.getInstance().getPublicPoints().create(row);}catch(java.io.IOException e){throw new IllegalStateException("Public point save failed",e);}

@@ -4,20 +4,17 @@ import cn.nukkit.command.CommandSender;
 import cn.nukkit.plugin.Plugin;
 import dev.toka.i18n.Pager;
 import dev.toka.pl.tokaPortal.Main;
-import dev.toka.pl.tokaPortal.integration.Services;
-import dev.toka.pl.tokaPortal.integration.Services.Feature;
 import dev.toka.pl.tokaPortal.integration.LandIntegration;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
- * The list behind /portal help: every teleport command, whether the features it needs are on, and the commands of the
+ * The list behind /portal help: the teleport commands, a note on /tpl while tokaLand is missing, and the commands of the
  * other toka plugins that are installed, in pages. The text of each command is the first usage line of its own help.
  */
 public final class HelpOverview {
-    private record Entry(String command, int line, Feature... needs) {
+    private record Entry(String command, int line) {
     }
 
     private static final List<Entry> ENTRIES = List.of(
@@ -41,10 +38,8 @@ public final class HelpOverview {
                 continue;
             }
             String text = help.get(entry.line());
-            String missing = java.util.Arrays.stream(entry.needs()).filter(feature -> !Services.has(feature))
-                    .map(feature -> Main.text("status.feature." + feature.name())).collect(Collectors.joining("、"));
-            if(entry.command().equals("tpl")&&!LandIntegration.available())missing=Main.text("help.overview.needs","tokaLand");
-            lines.add(missing.isEmpty() ? text : text + " " + Main.text("help.overview.needs", missing));
+            boolean needsLand = entry.command().equals("tpl") && !LandIntegration.available();
+            lines.add(needsLand ? text + " " + Main.text("help.overview.needs", "tokaLand") : text);
         }
         for (String[] other : OTHERS) {
             Plugin plugin = Main.getInstance().getServer().getPluginManager().getPlugin(other[1]);

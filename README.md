@@ -88,9 +88,13 @@
 | `/portal point delete` | `/portal point delete <名稱>` | 刪除傳送點（建立者或 OP） | `tokaPortal.points.manage` |
 | `/portal legacy list` | `/portal legacy list [頁]` | 列出尚未對應玩家 UUID 的舊名稱住家與傳送點，清單標示類型，主控台可用 | OP |
 | `/portal legacy claim` | `/portal legacy claim <名稱> <玩家>` | 把該舊名稱的住家與傳送點交給指定玩家，撞名的住家會保留 | OP |
+| `/portal point` | `/portal point` | 開啟傳送點管理視窗 | `tokaPortal.points.manage` |
+| `/portal reload` | `/portal reload` | 重新讀取設定與語言 | `tokaPortal.admin` |
+| `/portal plan` | `/portal plan <status｜mode｜fields>` | 管理 Plan 展示，見 [Plan 整合](#plan-整合) | `tokaPortal.admin` |
 | `/tpw` | `/tpw <世界名稱>` | 傳送到世界的安全出生點，世界未載入會先載入 | OP |
 
-`tokaPortal.points.manage` 預設只有 OP。傳送點名稱不可使用 `reserved-names` 內的字。
+`tokaPortal.points.manage`、`tokaPortal.admin` 預設只有 OP。傳送點名稱不可使用 `reserved-names` 內的字。
+
 ## 玩家傳送（/tpa）
 
 請求不會彈出視窗打斷對方：對方螢幕頂端出現倒數條（與重啟、清理倒數相同的做法，有 tokaDisplay 用其訊息列，否則用動作列），寫明誰想傳送，以及 `/tpaccept` 同意、`/tpdeny` 拒絕。
@@ -140,7 +144,8 @@
 | `tpa.silent.invisible-seconds` | 靜默傳送抵達後隱身秒數，限 1–600 |
 | `dnd.max-minutes` | 一般玩家每次勿擾最長分鐘數 |
 | `help-lines-per-page` | `/portal help` 每頁行數 |
-| `window-items-per-page` | 選單清單每頁項目數（玩家可自行調整，範圍 3–30） |
+| `window-items-per-page` | 選單清單每頁項目數，預設 10，玩家可自行調整 |
+| `window-items-min`、`window-items-max` | 玩家可調整的範圍，預設 3–30 |
 | `window-search-threshold` | 項目超過此數才顯示搜尋／排序按鈕 |
 | `window-icons` | 選單按鈕是否顯示圖示（使用遊戲內建圖示） |
 
@@ -229,7 +234,7 @@ homes:
 | tokaDisplay | 頂端倒數條、冷卻血條 |
 | tokaEconomy | 舊資料的名稱對應玩家 |
 | tokaNPC | NPC 按鈕傳送到公共傳送點與區域 |
-| tokaSigns | `tpr`、`tpp`、`tps`、`tpl` 傳送告示牌（由本插件註冊類型與牌面）；`tps` 牌第二行寫伺服器位址（第三行埠號，留空 19132）或 `server-transfers.destinations` 的目的地 ID，牌面顯示名稱、人數與延遲（約 15 秒更新，太長的名稱跑馬），點擊者需有 `tokaportal.server.use`，目的地另有權限時也需具備 |
+| tokaSigns | `tpr`、`tpp`、`tps`、`tpl` 傳送告示牌，見 [傳送告示牌](#傳送告示牌) |
 | tokaLand | 領地傳送 |
 | tokaProfiles | 城市通、舊資料的名稱對應玩家 |
 | tokaRegions | 區域傳送、住家指定區域模式 |

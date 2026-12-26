@@ -165,13 +165,6 @@ public class Portal implements Listener {
         return restriction == null ? null : Main.text(restriction);
     }
 
-    public static void delHome(Player player, String name) {
-        if (!HomeRules.require(player)) return;
-        HomePoint home = getProvider().getHomePoint(player.getUniqueId(), name);
-        if (home == null) player.sendMessage(Main.text("err.home.delNotFound"));
-        else delHome(player, home);
-    }
-
     public static void delHome(Player player, HomePoint home) {
         if (!HomeRules.require(player)) return;
         PlayerInfo pli = getPlayerInfo(player);
