@@ -21,7 +21,7 @@ public final class HelpOverview {
             new Entry("portal", 1), new Entry("spawn", 1), new Entry("back", 1), new Entry("next", 1), new Entry("wild", 1), new Entry("tpa", 1), new Entry("tpahere", 1), new Entry("tpaccept", 1), new Entry("tpdeny", 1),
             new Entry("tpcancel", 1), new Entry("dnd", 1),
             new Entry("tpp", 1), new Entry("tpl", 1), new Entry("home", 1), new Entry("tph", 1),
-            new Entry("tpw", 1), new Entry("portal", 2), new Entry("portal", 3), new Entry("portal", 4), new Entry("portal", 5),
+            new Entry("tpr", 1), new Entry("tpauto", 1), new Entry("tpw", 1), new Entry("portal", 2), new Entry("portal", 3), new Entry("portal", 4), new Entry("portal", 5),
             new Entry("portal", 6), new Entry("portal", 7));
 
     /** The key after help.overview.other. and the name of the plugin that has the commands. */
